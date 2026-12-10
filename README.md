@@ -1,0 +1,149 @@
+# Tab Scroll Sync
+
+Tab Scroll Sync scrolls two or more browser tabs together. When you scroll one
+synced tab, the other synced tabs move to the same relative position. It works in
+Chrome and Firefox.
+
+The extension asks for no site access when you install it. It asks only for the
+sites of the tabs that you sync, and it runs only in those tabs. Chrome still shows
+a "Read your browsing history" warning at install, because the popup lists the
+titles and addresses of your open tabs.
+
+Tab Scroll Sync is an independent extension. It is not affiliated with
+Synchronize Tab Scrolling.
+
+## Requirements
+
+- Chrome 102 or later.
+- Firefox 140 or later, desktop only. Firefox for Android shows one tab at a time
+  and does not support keyboard shortcuts.
+
+## Sync tabs from the toolbar
+
+1. Click the Tab Scroll Sync button on the toolbar.
+2. Select two or more tabs in the list.
+3. Click **Sync selected tabs**.
+4. If the browser asks for site access, click **Allow**.
+
+The browser remembers each site that you allow, so it asks only once per site.
+To stop, open the popup and click **Stop sync**.
+
+The badge on the toolbar button shows the state of the current tab:
+
+| Badge | Meaning |
+| --- | --- |
+| `ON` | This tab is synced. |
+| `1` | You pressed the shortcut in this tab. Press it in a second tab to sync them. |
+| `×` | Sync failed or stopped for this tab. The badge clears after 3 seconds. |
+
+## Sync tabs with a keyboard shortcut
+
+The shortcut has no default key. Set one first:
+
+1. Open the popup and click **Set shortcut**.
+2. Set a key combination for Tab Scroll Sync.
+
+Then use it:
+
+1. Press the shortcut in the first tab. The badge shows `1`.
+2. Within 15 seconds, press the shortcut in the second tab.
+3. To stop the sync of all tabs, press the shortcut in a synced tab.
+
+To cancel after the first press, press the shortcut again in the same tab.
+
+The shortcut needs no site access. Each press gives the extension access to the
+tab where you press it, and to that tab only.
+
+Rules for the key combination:
+
+- Chrome needs Ctrl or Alt, but not both, plus a key. Shift is optional. For
+  example, Ctrl+Shift+Y and Alt+Shift+Y work, but Ctrl+Alt+Y does not. On a Mac,
+  you can also use Command or MacCtrl.
+- Firefox keeps its own shortcuts. For example, Ctrl+Shift+Y opens Downloads in
+  Firefox, so it does not reach the extension. Alt+Shift+Y works.
+
+## Chrome split view
+
+If the current tab is in a Chrome split view, the popup selects the tabs of that
+split view for you. It also shows a **Sync split view** button.
+
+In a split view, one shortcut press syncs all the tabs in the split view, if you
+already allowed the sites of the other tabs. If you did not, press the shortcut
+again in the other tab.
+
+## Site access
+
+Each sync asks for access to the sites of the selected tabs only. A site is a
+scheme and a host name, for example `https://example.com`. The browser ignores the
+port, and `http` and `https` are separate sites.
+
+To allow all sites at once, select **Allow on all sites** in the popup. The
+extension then never asks again. Clear the box to remove the access. In Chrome,
+this also removes the sites that you allowed one at a time, so the next sync asks
+again. This is not tested in Firefox.
+
+You can also change site access in the browser settings:
+
+- Chrome: open `chrome://extensions`, then **Details** for Tab Scroll Sync.
+- Firefox: open `about:addons`, then the **Permissions** tab of Tab Scroll Sync.
+
+If you remove access to a site while a sync runs, the tabs of that site stop
+syncing.
+
+## Pin the button to the toolbar
+
+- Firefox puts the button on the toolbar when you install the extension.
+- Chrome cannot do this for an extension. Click the puzzle-piece icon on the
+  toolbar, then click the pin next to Tab Scroll Sync.
+
+## Limits
+
+- The extension syncs the scroll position of the page itself. Some pages scroll
+  an inner part of the page, for example many web apps and document viewers.
+  These pages do not sync.
+- The extension syncs by relative position, not by pixels. On pages of different
+  length, the same percentage of each page shows.
+- Only vertical scrolling syncs. Horizontal scrolling and scrolling inside frames
+  do not.
+- Only `http` and `https` pages can sync. Browser pages and local files do not show
+  in the list. Browser store pages show in the list, but the browser blocks
+  extensions there, so sync fails.
+- If a synced tab goes to a site that you did not allow, that tab stops syncing.
+- A tab synced with the shortcut stops syncing when it goes to a different site,
+  unless you allowed that site.
+
+## Permissions
+
+| Permission | Why the extension needs it |
+| --- | --- |
+| `tabs` | To show the titles and addresses of your open tabs in the popup list. |
+| `scripting` | To add the scroll script to the tabs that you sync. |
+| `activeTab` | To sync with the keyboard shortcut without site access. |
+| `storage` | To keep the current sync in memory while the browser is open. |
+| Optional site access (`http://*/*`, `https://*/*`) | Asked for each site when you sync it. |
+
+The extension collects no data and makes no network requests. See
+[PRIVACY.md](PRIVACY.md).
+
+## Build from source
+
+You need `bash`, GNU coreutils and findutils, `jq` and `zip`.
+
+```sh
+./build.sh
+```
+
+The script deletes `dist/`, then writes `dist/chrome/`, `dist/firefox/` and a zip
+file for each browser. The zip files are reproducible. The same source, commit and
+tool versions give the same bytes. The file times come from the last commit.
+
+To load the build without the store:
+
+- Chrome: open `chrome://extensions`, turn on **Developer mode**, click **Load
+  unpacked** and select `dist/chrome`.
+- Firefox: open `about:debugging#/runtime/this-firefox`, click **Load Temporary
+  Add-on** and select `dist/firefox/manifest.json`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
