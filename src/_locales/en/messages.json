@@ -8,14 +8,14 @@
     "description": "Store and extension-manager description. Chrome limit: 132 characters."
   },
   "commandQuickSync": {
-    "message": "Sync tabs: press in one tab, then in another. Press in a synced tab to stop.",
+    "message": "Press in two tabs to sync them. Press in a synced tab to stop.",
     "description": "Keyboard shortcut description in the browser's shortcut settings."
   },
   "activeHeading": {
     "message": "Active sync",
     "description": "Popup heading shown while tabs are syncing."
   },
-  "syncingTabs": {
+  "activeTabCount": {
     "message": "Syncing $COUNT$ tabs",
     "description": "Popup status line. COUNT is always 2 or more.",
     "placeholders": {
@@ -31,7 +31,7 @@
   },
   "syncSplitView": {
     "message": "Sync split view",
-    "description": "Button that syncs the two tabs shown side by side in Chrome's split view."
+    "description": "Button that syncs the tabs in Chrome's split view."
   },
   "selectHeading": {
     "message": "Select tabs to sync",
@@ -63,8 +63,8 @@
     "message": "Only web pages (http and https) can be synced.",
     "description": "Error when a selected tab is not a web page."
   },
-  "errNoHostAccess": {
-    "message": "Tab Scroll Sync no longer has access to one of these sites. Sync again to allow it.",
+  "errNoSiteAccess": {
+    "message": "Site access was removed for one of these tabs. Sync again to allow it.",
     "description": "Error when the extension's access to a site was removed or never granted."
   },
   "errInjectFailed": {

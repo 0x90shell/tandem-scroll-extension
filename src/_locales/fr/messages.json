@@ -6,12 +6,12 @@
     "message": "Faites défiler plusieurs onglets ensemble. Fonctionne uniquement dans les onglets que vous choisissez."
   },
   "commandQuickSync": {
-    "message": "Synchroniser les onglets : appuyer dans un onglet, puis dans un autre. Appuyer dans un onglet synchronisé pour arrêter."
+    "message": "Appuyer dans deux onglets pour les synchroniser. Appuyer dans un onglet synchronisé pour arrêter."
   },
   "activeHeading": {
     "message": "Synchronisation active"
   },
-  "syncingTabs": {
+  "activeTabCount": {
     "message": "Synchronisation de $COUNT$ onglets",
     "placeholders": {
       "count": {
@@ -24,7 +24,7 @@
     "message": "Arrêter la synchronisation"
   },
   "syncSplitView": {
-    "message": "Synchroniser l'écran partagé"
+    "message": "Synchroniser la vue fractionnée"
   },
   "selectHeading": {
     "message": "Sélectionnez les onglets à synchroniser"
@@ -50,8 +50,8 @@
   "errNotEligible": {
     "message": "Seules les pages Web (http et https) peuvent être synchronisées."
   },
-  "errNoHostAccess": {
-    "message": "Tab Scroll Sync n'a plus accès à l'un de ces sites. Synchronisez à nouveau pour l'autoriser."
+  "errNoSiteAccess": {
+    "message": "L'accès au site a été retiré pour l'un de ces onglets. Synchronisez à nouveau pour l'autoriser."
   },
   "errInjectFailed": {
     "message": "L'une de ces pages bloque les extensions. Choisissez d'autres onglets."

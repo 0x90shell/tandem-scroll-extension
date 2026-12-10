@@ -6,12 +6,12 @@
     "message": "Desplaza varias pestañas a la vez. Solo funciona en las pestañas que elijas."
   },
   "commandQuickSync": {
-    "message": "Sincronizar pestañas: pulsa en una pestaña y luego en otra. Pulsa en una pestaña sincronizada para detener."
+    "message": "Pulsa en dos pestañas para sincronizarlas. Pulsa en una pestaña sincronizada para detener la sincronización."
   },
   "activeHeading": {
     "message": "Sincronización activa"
   },
-  "syncingTabs": {
+  "activeTabCount": {
     "message": "Sincronizando $COUNT$ pestañas",
     "placeholders": {
       "count": {
@@ -50,8 +50,8 @@
   "errNotEligible": {
     "message": "Solo se pueden sincronizar páginas web (http y https)."
   },
-  "errNoHostAccess": {
-    "message": "Tab Scroll Sync ya no tiene acceso a uno de estos sitios. Vuelve a sincronizar para permitirlo."
+  "errNoSiteAccess": {
+    "message": "Se quitó el acceso al sitio de una de estas pestañas. Vuelve a sincronizar para permitirlo."
   },
   "errInjectFailed": {
     "message": "Una de estas páginas bloquea las extensiones. Elige otras pestañas."
@@ -66,7 +66,7 @@
     "message": "Permitir en todos los sitios"
   },
   "shortcutLabel": {
-    "message": "Atajo: $KEY$",
+    "message": "Combinación de teclas: $KEY$",
     "placeholders": {
       "key": {
         "content": "$1",
@@ -75,9 +75,9 @@
     }
   },
   "shortcutNotSet": {
-    "message": "Sin atajo de teclado"
+    "message": "No hay ninguna combinación de teclas definida"
   },
   "changeShortcut": {
-    "message": "Definir atajo"
+    "message": "Definir combinación de teclas"
   }
 }

@@ -10,7 +10,7 @@ function isEligible(url) {
   return /^https?:/.test(url || "");
 }
 
-// Host permission pattern for a tab's site. Match patterns ignore ports.
+// Site-access match pattern for a tab's site. Match patterns ignore ports.
 function sitePattern(url) {
   const u = new URL(url);
   return u.protocol + "//" + u.hostname + "/*";

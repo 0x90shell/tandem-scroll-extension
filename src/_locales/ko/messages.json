@@ -6,12 +6,12 @@
     "message": "둘 이상의 탭을 함께 스크롤합니다. 선택한 탭에서만 실행됩니다."
   },
   "commandQuickSync": {
-    "message": "탭 동기화: 한 탭에서 누른 다음 다른 탭에서 누르세요. 동기화된 탭에서 누르면 중지됩니다."
+    "message": "두 탭에서 각각 누르면 동기화됩니다. 동기화된 탭에서 누르면 중지됩니다."
   },
   "activeHeading": {
     "message": "동기화 중"
   },
-  "syncingTabs": {
+  "activeTabCount": {
     "message": "탭 $COUNT$개 동기화 중",
     "placeholders": {
       "count": {
@@ -24,7 +24,7 @@
     "message": "동기화 중지"
   },
   "syncSplitView": {
-    "message": "분할 보기 동기화"
+    "message": "분할 뷰 동기화"
   },
   "selectHeading": {
     "message": "동기화할 탭 선택"
@@ -50,8 +50,8 @@
   "errNotEligible": {
     "message": "웹페이지(http 및 https)만 동기화할 수 있습니다."
   },
-  "errNoHostAccess": {
-    "message": "Tab Scroll Sync가 이 사이트 중 한 곳에 더 이상 액세스할 수 없습니다. 다시 동기화하여 허용하세요."
+  "errNoSiteAccess": {
+    "message": "이 탭 중 하나의 사이트 액세스가 삭제되었습니다. 다시 동기화하여 허용하세요."
   },
   "errInjectFailed": {
     "message": "이 페이지 중 하나가 확장 프로그램을 차단합니다. 다른 탭을 선택하세요."

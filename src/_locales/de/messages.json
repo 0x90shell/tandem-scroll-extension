@@ -6,12 +6,12 @@
     "message": "Mehrere Tabs gemeinsam scrollen. Läuft nur in den Tabs, die Sie auswählen."
   },
   "commandQuickSync": {
-    "message": "Tabs synchronisieren: in einem Tab drücken, dann in einem anderen. In einem synchronisierten Tab drücken, um zu beenden."
+    "message": "In zwei Tabs drücken, um sie zu synchronisieren. In einem synchronisierten Tab drücken, um zu beenden."
   },
   "activeHeading": {
     "message": "Aktive Synchronisierung"
   },
-  "syncingTabs": {
+  "activeTabCount": {
     "message": "$COUNT$ Tabs werden synchronisiert",
     "placeholders": {
       "count": {
@@ -50,8 +50,8 @@
   "errNotEligible": {
     "message": "Nur Webseiten (http und https) können synchronisiert werden."
   },
-  "errNoHostAccess": {
-    "message": "Tab Scroll Sync hat keinen Zugriff mehr auf eine dieser Websites. Synchronisieren Sie erneut, um den Zugriff zu erlauben."
+  "errNoSiteAccess": {
+    "message": "Der Websitezugriff wurde für einen dieser Tabs entfernt. Synchronisieren Sie erneut, um ihn zu erlauben."
   },
   "errInjectFailed": {
     "message": "Eine dieser Seiten blockiert Erweiterungen. Wählen Sie andere Tabs aus."
@@ -63,10 +63,10 @@
     "message": "Der Websitezugriff wurde nicht erlaubt, deshalb wurde die Synchronisierung nicht gestartet."
   },
   "allowAllSites": {
-    "message": "Auf allen Websites erlauben"
+    "message": "Auf allen Websites zulassen"
   },
   "shortcutLabel": {
-    "message": "Tastenkürzel: $KEY$",
+    "message": "Tastenkombination: $KEY$",
     "placeholders": {
       "key": {
         "content": "$1",
@@ -75,9 +75,9 @@
     }
   },
   "shortcutNotSet": {
-    "message": "Kein Tastenkürzel festgelegt"
+    "message": "Keine Tastenkombination festgelegt"
   },
   "changeShortcut": {
-    "message": "Tastenkürzel festlegen"
+    "message": "Tastenkombination festlegen"
   }
 }

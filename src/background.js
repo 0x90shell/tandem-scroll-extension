@@ -6,13 +6,12 @@ if (typeof importScripts === "function") importScripts("common.js");
 const SESSION_KEY = "session";
 const QUEUE_KEY = "queuedStart";
 const QUEUE_TTL_MS = 60000;
-const QUICK_SYNC_TIMEOUT_MS = 10000;
+const QUICK_SYNC_TIMEOUT_MS = 15000;
 const ERROR_BADGE_TIMEOUT_MS = 3000;
 
-// At most one session: { tabIds: number[], access: "site" | "activeTab" }.
-// "site" sessions run on granted site access; "activeTab" sessions come from the
-// keyboard shortcut. Mirrored to storage.session so it survives the background
-// being stopped while idle.
+// One session at most: { tabIds, siteTabIds }. siteTabIds rely on granted site
+// access; the rest came from the shortcut (activeTab). Mirrored to storage.session
+// so it survives the background being stopped while idle.
 let session = null;
 const ready = chrome.storage.session.get(SESSION_KEY)
   .then(function (stored) { session = stored[SESSION_KEY] || null; })
@@ -29,7 +28,7 @@ const BADGES = {
   none: { text: "" },
   pending: { text: "1", color: "#2563eb" },
   syncing: { text: "ON", color: "#16a34a" },
-  error: { text: "!", color: "#dc2626" }
+  error: { text: "×", color: "#dc2626" }
 };
 
 // Badges are per tab so only the synced tabs show "ON".
@@ -48,7 +47,9 @@ function flashError(tabId) {
   setTimeout(function () { resetBadge(tabId); }, ERROR_BADGE_TIMEOUT_MS);
 }
 
+// Every session change goes through here; an open popup is told so it can redraw.
 function saveSession() {
+  chrome.runtime.sendMessage({ type: "session-changed" }).catch(noop);
   return session
     ? chrome.storage.session.set({ [SESSION_KEY]: session })
     : chrome.storage.session.remove(SESSION_KEY);
@@ -71,17 +72,18 @@ function stopSession(keepTabIds) {
 function removeFromSession(tabId) {
   if (!inSession(tabId)) return Promise.resolve();
   session.tabIds = session.tabIds.filter(function (id) { return id !== tabId; });
+  session.siteTabIds = session.siteTabIds.filter(function (id) { return id !== tabId; });
   resetBadge(tabId);
   if (session.tabIds.length < 2) return stopSession();
   return saveSession();
 }
 
-// Only used to pick an error message after an injection failed: either site
-// access was never granted or was removed, or the site blocks extensions.
+// Picks the error message after injection fails: site access missing, or the page
+// blocks extensions.
 function failureReason(tabs) {
   const origins = tabs.map(function (tab) { return sitePattern(tab.url); });
   return chrome.permissions.contains({ origins: origins })
-    .then(function (granted) { return granted ? "inject-failed" : "no-host-access"; })
+    .then(function (granted) { return granted ? "inject-failed" : "no-site-access"; })
     .catch(function () { return "inject-failed"; });
 }
 
@@ -101,7 +103,7 @@ function inject(tabId) {
     }, function () { return false; });
 }
 
-async function createSession(ids, access) {
+async function createSession(ids, siteTabIds) {
   const tabs = await Promise.all(ids.map(function (id) {
     return chrome.tabs.get(id).catch(function () { return null; });
   }));
@@ -109,8 +111,14 @@ async function createSession(ids, access) {
     return { ok: false, reason: "not-eligible" };
   }
 
+  // Also track shortcut tabs whose site is granted, so revoking it drops them.
+  const granted = await Promise.all(tabs.map(function (tab) {
+    return chrome.permissions.contains({ origins: [sitePattern(tab.url)] }).catch(function () { return false; });
+  }));
+  const siteIds = ids.filter(function (id, i) { return siteTabIds.includes(id) || granted[i]; });
+
   await stopSession(ids);
-  const created = { tabIds: ids, access: access };
+  const created = { tabIds: ids, siteTabIds: siteIds };
   session = created;
   await saveSession();
   const injected = await Promise.all(ids.map(inject));
@@ -124,21 +132,24 @@ async function createSession(ids, access) {
   return { ok: true, tabIds: session.tabIds };
 }
 
-// Start requests for the same tabs that overlap share one result, so a start from
-// the popup and one from permissions.onAdded cannot undo each other.
+// Overlapping starts for the same tabs share one result, so the popup and
+// permissions.onAdded cannot undo each other.
 const starting = new Map();
 
-function startSession(tabIds, access) {
+function startSession(tabIds, siteTabIds) {
   if (!Array.isArray(tabIds)) return Promise.resolve({ ok: false, reason: "bad-request" });
   const ids = [...new Set(tabIds)];
   if (ids.length < 2) return Promise.resolve({ ok: false, reason: "bad-request" });
-  const key = access + ":" + ids.slice().sort(function (a, b) { return a - b; }).join(",");
+  const sorted = function (list) { return list.slice().sort(function (a, b) { return a - b; }).join(","); };
+  const siteIds = [...new Set(siteTabIds)];
+  const key = sorted(ids) + "|" + sorted(siteIds);
   if (!starting.has(key)) {
-    starting.set(key, createSession(ids, access).finally(function () { starting.delete(key); }));
+    starting.set(key, createSession(ids, siteIds).finally(function () { starting.delete(key); }));
   }
   return starting.get(key);
 }
 
+// Ratios, not pixels, because the synced pages have different heights.
 function relayScroll(fromTabId, ratio) {
   if (!inSession(fromTabId) || typeof ratio !== "number" || !isFinite(ratio)) return;
   session.tabIds.forEach(function (tabId) {
@@ -158,7 +169,7 @@ async function handleMessage(msg, sender) {
   if (msg.type === "queue-start") return setQueuedStart(msg.tabIds);
   if (msg.type === "start-sync") {
     await setQueuedStart(null);
-    return startSession(msg.tabIds, "site");
+    return startSession(msg.tabIds, msg.tabIds);
   }
   if (msg.type === "stop-sync") await stopSession();
 }
@@ -185,8 +196,9 @@ function setPendingQuickSync(tabId) {
   }
 }
 
-// Press the shortcut in tab A, then in tab B, to sync them. Pressing it in a
-// synced tab stops the session; pressing it twice in tab A cancels.
+// Press the shortcut in tab A, then in tab B, to sync them. In a Chrome split
+// view, one press syncs every tab in it if the others' sites are already allowed.
+// Pressing it in a synced tab stops the session; pressing it twice in A cancels.
 async function quickSync(tab) {
   if (!tab) return;
   if (!isEligible(tab.url)) {
@@ -198,13 +210,34 @@ async function quickSync(tab) {
     return;
   }
   if (pendingQuickSync === null) {
+    // Mark A pending before any await, so a press elsewhere meanwhile pairs with A.
     setPendingQuickSync(tab.id);
+    await syncSplitPartners(tab);
     return;
   }
   const firstTabId = pendingQuickSync;
   setPendingQuickSync(null);
   if (firstTabId === tab.id) return;
-  const result = await startSession([firstTabId, tab.id], "activeTab")
+  const result = await startSession([firstTabId, tab.id], [])
+    .catch(function () { return { ok: false }; });
+  if (!result.ok) flashError(tab.id);
+}
+
+// The press grants activeTab to this tab only. The other split tabs need site
+// access already; if not, the second press supplies it.
+async function syncSplitPartners(tab) {
+  if (typeof tab.splitViewId !== "number" || tab.splitViewId === -1) return;
+  const partners = (await chrome.tabs.query({ windowId: tab.windowId }))
+    .filter(function (t) { return t.splitViewId === tab.splitViewId && t.id !== tab.id; });
+  // A non-web tab in the split cannot sync; A stays pending so a second press can
+  // still pair it.
+  if (partners.length === 0 || !partners.every(function (t) { return isEligible(t.url); })) return;
+  const partnerIds = partners.map(function (t) { return t.id; });
+  const granted = await hasSiteAccess(partnerIds);
+  // Another press may have used or replaced the pending tab meanwhile.
+  if (!granted || pendingQuickSync !== tab.id || inSession(tab.id)) return;
+  setPendingQuickSync(null);
+  const result = await startSession([tab.id].concat(partnerIds), partnerIds)
     .catch(function () { return { ok: false }; });
   if (!result.ok) flashError(tab.id);
 }
@@ -215,6 +248,7 @@ chrome.commands.onCommand.addListener(function (command, tab) {
 });
 
 chrome.tabs.onRemoved.addListener(function (tabId) {
+  if (pendingQuickSync === tabId) setPendingQuickSync(null);
   ready.then(function () { return removeFromSession(tabId); });
 });
 
@@ -222,14 +256,16 @@ chrome.tabs.onRemoved.addListener(function (tabId) {
 chrome.tabs.onReplaced.addListener(function (addedTabId, removedTabId) {
   ready.then(function () {
     if (!inSession(removedTabId)) return;
-    session.tabIds = session.tabIds.map(function (id) { return id === removedTabId ? addedTabId : id; });
+    const swap = function (id) { return id === removedTabId ? addedTabId : id; };
+    session.tabIds = session.tabIds.map(swap);
+    session.siteTabIds = session.siteTabIds.map(swap);
     return saveSession()
       .then(function () { return inject(addedTabId); })
       .then(function (ok) { if (!ok) return removeFromSession(addedTabId); });
   });
 });
 
-// A navigation in a synced tab unloads the content script; put it back.
+// A navigation unloads the content script; inject it again.
 chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
   if (changeInfo.status !== "complete") return;
   ready.then(async function () {
@@ -269,7 +305,7 @@ chrome.permissions.onAdded.addListener(function () {
       queued.tabIds.forEach(flashError);
       return;
     }
-    const result = await startSession(queued.tabIds, "site");
+    const result = await startSession(queued.tabIds, queued.tabIds);
     if (!result.ok) queued.tabIds.forEach(flashError);
   }).catch(noop);
 });
@@ -277,11 +313,11 @@ chrome.permissions.onAdded.addListener(function () {
 // Site access removed in the browser's settings: drop the tabs that lost it.
 chrome.permissions.onRemoved.addListener(function () {
   ready.then(async function () {
-    if (!session || session.access !== "site") return;
-    for (const tabId of session.tabIds.slice()) {
+    if (!session) return;
+    for (const tabId of session.siteTabIds.slice()) {
       if (await hasSiteAccess([tabId])) continue;
       // The session may have been stopped or replaced while checking.
-      if (!session || session.access !== "site" || !inSession(tabId)) continue;
+      if (!session || !session.siteTabIds.includes(tabId)) continue;
       chrome.tabs.sendMessage(tabId, { type: "sync-stop" }).catch(noop);
       await removeFromSession(tabId);
     }

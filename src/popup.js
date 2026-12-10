@@ -2,7 +2,7 @@
 
 const ERROR_MESSAGES = {
   "not-eligible": "errNotEligible",
-  "no-host-access": "errNoHostAccess",
+  "no-site-access": "errNoSiteAccess",
   "inject-failed": "errInjectFailed",
   "access-denied": "errAccessDenied"
 };
@@ -31,6 +31,15 @@ document.addEventListener("DOMContentLoaded", function () {
   $("change-shortcut").addEventListener("click", openShortcutSettings);
   showAllSitesState();
   showShortcut();
+  // The session can change while the popup is open (shortcut, revoked access,
+  // closed tab, a grant that starts a queued sync).
+  chrome.runtime.onMessage.addListener(function (msg) {
+    if (msg.type !== "session-changed") return;
+    chrome.runtime.sendMessage({ type: "get-session" }, function (resp) {
+      if (resp && resp.session) showActive(resp.session.tabIds);
+      else if (!$("active-section").hidden) showSetup();
+    });
+  });
   // Keep URLs current while the popup is open; the click handler cannot await a query.
   chrome.tabs.onUpdated.addListener(function (tabId, changeInfo) {
     if (changeInfo.url && tabUrls.has(tabId)) tabUrls.set(tabId, changeInfo.url);
@@ -53,7 +62,7 @@ function showActive(tabIds) {
   $("setup-section").hidden = true;
   $("split-section").hidden = true;
   $("active-section").hidden = false;
-  $("active-info").textContent = i18n("syncingTabs", [String(tabIds.length)]);
+  $("active-info").textContent = i18n("activeTabCount", [String(tabIds.length)]);
 }
 
 async function showSetup() {
@@ -74,6 +83,14 @@ async function showSetup() {
     .filter(function (tab) { return tab.splitViewId === splitViewId; })
     .map(function (tab) { return tab.id; });
   $("split-section").hidden = splitTabIds.length < 2;
+
+  // Preselect the split view tabs; setting checked from code fires no change event.
+  if (splitTabIds.length >= 2) {
+    document.querySelectorAll("#tab-list input").forEach(function (cb) {
+      if (splitTabIds.includes(Number(cb.value))) cb.checked = true;
+    });
+  }
+  $("btn-sync").disabled = selectedIds().length < 2;
 }
 
 function renderTabs(tabs) {
@@ -187,7 +204,8 @@ function showAllSitesState() {
   });
 }
 
-// Unchecking removes only the all-sites grant; sites granted one by one stay.
+// Unchecking revokes all site access. Chrome also drops sites granted one by one,
+// so the next sync asks again.
 function setAllSites() {
   // A queued start from an earlier, failed sync must not start on this grant.
   clearQueuedStart();
@@ -211,11 +229,11 @@ function showShortcut() {
 
 function openShortcutSettings(event) {
   event.preventDefault();
+  // Firefox has openShortcutSettings; Chrome only has its shortcuts page.
   if (chrome.commands.openShortcutSettings) chrome.commands.openShortcutSettings();
   else chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
   window.close();
 }
-
 
 function stopSync() {
   const btn = $("btn-stop");

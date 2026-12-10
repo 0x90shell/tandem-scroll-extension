@@ -3,15 +3,15 @@
     "message": "Tab Scroll Sync"
   },
   "extDescription": {
-    "message": "讓兩個或更多分頁同步捲動。僅在您選擇的分頁中執行。"
+    "message": "讓兩個或更多分頁同步捲動。僅在您選取的分頁中執行。"
   },
   "commandQuickSync": {
-    "message": "同步分頁：在一個分頁中按下，然後在另一個分頁中按下。在已同步的分頁中按下即可停止。"
+    "message": "在兩個分頁中分別按下即可同步。在已同步的分頁中按下即可停止。"
   },
   "activeHeading": {
     "message": "同步中"
   },
-  "syncingTabs": {
+  "activeTabCount": {
     "message": "正在同步 $COUNT$ 個分頁",
     "placeholders": {
       "count": {
@@ -24,7 +24,7 @@
     "message": "停止同步"
   },
   "syncSplitView": {
-    "message": "同步分割檢視"
+    "message": "同步分割畫面"
   },
   "selectHeading": {
     "message": "選取要同步的分頁"
@@ -50,11 +50,11 @@
   "errNotEligible": {
     "message": "只能同步網頁（http 和 https）。"
   },
-  "errNoHostAccess": {
-    "message": "Tab Scroll Sync 已無權存取其中一個網站。請再次同步以允許存取。"
+  "errNoSiteAccess": {
+    "message": "其中一個分頁的網站存取權已遭移除。請再次同步以允許存取。"
   },
   "errInjectFailed": {
-    "message": "其中一個頁面封鎖了擴充功能。請選擇其他分頁。"
+    "message": "其中一個頁面封鎖了擴充功能。請選取其他分頁。"
   },
   "errGeneric": {
     "message": "無法開始同步。請再試一次。"
@@ -63,7 +63,7 @@
     "message": "未授予網站存取權，因此同步未開始。"
   },
   "allowAllSites": {
-    "message": "在所有網站上允許"
+    "message": "允許在所有網站上執行"
   },
   "shortcutLabel": {
     "message": "快速鍵：$KEY$",

@@ -1,9 +1,8 @@
 "use strict";
 
 (function () {
-  // Replace any copy injected earlier, including one left behind by an
-  // extension update whose connection to the background is gone. The property
-  // lives in the extension's isolated world, so the page cannot see or call it.
+  // Dispose any earlier copy, including an orphan from an extension update. The
+  // property is in the isolated world, so the page cannot reach it.
   try {
     if (typeof window.__tabScrollSyncDispose === "function") window.__tabScrollSyncDispose();
   } catch (e) {}
@@ -30,6 +29,7 @@
 
   function onScroll() {
     if (echoTop !== null) {
+      // The browser may round the position, so the echo can land 1px off.
       const isEcho = Math.abs(window.scrollY - echoTop) <= 1;
       echoTop = null;
       if (isEcho) return;
@@ -42,6 +42,8 @@
     const target = Math.round(Math.min(1, Math.max(0, r)) * maxScroll());
     if (Math.abs(window.scrollY - target) < 2) return;
     echoTop = target;
+    // "instant" overrides CSS smooth scrolling, whose in-between positions would
+    // look like user scrolls and be sent back.
     window.scrollTo({ top: target, behavior: "instant" });
   }
 
