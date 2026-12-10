@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tab Scroll Sync"
+  },
+  "extDescription": {
+    "message": "複数のタブを一緒にスクロールします。選択したタブでのみ動作します。"
+  },
+  "commandQuickSync": {
+    "message": "タブを同期します。1つのタブで押し、続けて別のタブで押してください。同期中のタブで押すと停止します。"
+  },
+  "activeHeading": {
+    "message": "同期中"
+  },
+  "syncingTabs": {
+    "message": "$COUNT$ 個のタブを同期しています",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "同期を停止"
+  },
+  "syncSplitView": {
+    "message": "分割表示を同期"
+  },
+  "selectHeading": {
+    "message": "同期するタブを選択"
+  },
+  "syncSelected": {
+    "message": "選択したタブを同期"
+  },
+  "noTabs": {
+    "message": "同期できるタブがありません"
+  },
+  "untitled": {
+    "message": "無題"
+  },
+  "windowLabel": {
+    "message": "ウィンドウ $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "同期できるのはウェブページ（http と https）のみです。"
+  },
+  "errNoHostAccess": {
+    "message": "Tab Scroll Sync はこれらのサイトのいずれかにアクセスできなくなりました。もう一度同期して許可してください。"
+  },
+  "errInjectFailed": {
+    "message": "これらのページのいずれかが拡張機能をブロックしています。別のタブを選択してください。"
+  },
+  "errGeneric": {
+    "message": "同期を開始できませんでした。もう一度お試しください。"
+  },
+  "errAccessDenied": {
+    "message": "サイトへのアクセスが許可されなかったため、同期を開始しませんでした。"
+  },
+  "allowAllSites": {
+    "message": "すべてのサイトで許可"
+  },
+  "shortcutLabel": {
+    "message": "ショートカット: $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "キーボードショートカットが未設定です"
+  },
+  "changeShortcut": {
+    "message": "ショートカットを設定"
+  }
+}

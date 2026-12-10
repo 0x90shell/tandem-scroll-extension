@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tab Scroll Sync"
+  },
+  "extDescription": {
+    "message": "दो या अधिक टैब को एक साथ स्क्रोल करें। यह केवल आपके चुने हुए टैब में चलता है।"
+  },
+  "commandQuickSync": {
+    "message": "टैब सिंक करें: एक टैब में दबाएं, फिर दूसरे टैब में दबाएं। रोकने के लिए सिंक किए गए टैब में दबाएं।"
+  },
+  "activeHeading": {
+    "message": "सक्रिय सिंक"
+  },
+  "syncingTabs": {
+    "message": "$COUNT$ टैब सिंक हो रहे हैं",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "सिंक रोकें"
+  },
+  "syncSplitView": {
+    "message": "स्प्लिट व्यू सिंक करें"
+  },
+  "selectHeading": {
+    "message": "सिंक करने के लिए टैब चुनें"
+  },
+  "syncSelected": {
+    "message": "चुने हुए टैब सिंक करें"
+  },
+  "noTabs": {
+    "message": "कोई भी टैब सिंक नहीं किया जा सकता"
+  },
+  "untitled": {
+    "message": "शीर्षक रहित"
+  },
+  "windowLabel": {
+    "message": "विंडो $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "केवल वेब पेज (http और https) सिंक किए जा सकते हैं।"
+  },
+  "errNoHostAccess": {
+    "message": "Tab Scroll Sync के पास अब इनमें से किसी एक साइट का एक्सेस नहीं है। अनुमति देने के लिए फिर से सिंक करें।"
+  },
+  "errInjectFailed": {
+    "message": "इनमें से एक पेज एक्सटेंशन को ब्लॉक करता है। दूसरे टैब चुनें।"
+  },
+  "errGeneric": {
+    "message": "सिंक शुरू नहीं हो सका। फिर से कोशिश करें।"
+  },
+  "errAccessDenied": {
+    "message": "साइट एक्सेस की अनुमति नहीं दी गई, इसलिए सिंक शुरू नहीं हुआ।"
+  },
+  "allowAllSites": {
+    "message": "सभी साइटों पर अनुमति दें"
+  },
+  "shortcutLabel": {
+    "message": "शॉर्टकट: $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "कोई कीबोर्ड शॉर्टकट सेट नहीं है"
+  },
+  "changeShortcut": {
+    "message": "शॉर्टकट सेट करें"
+  }
+}

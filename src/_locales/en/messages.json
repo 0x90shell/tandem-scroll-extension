@@ -1,0 +1,104 @@
+{
+  "extName": {
+    "message": "Tab Scroll Sync",
+    "description": "Extension name. Brand name: keep it in English in every locale."
+  },
+  "extDescription": {
+    "message": "Scroll two or more tabs together. Runs only in the tabs you choose.",
+    "description": "Store and extension-manager description. Chrome limit: 132 characters."
+  },
+  "commandQuickSync": {
+    "message": "Sync tabs: press in one tab, then in another. Press in a synced tab to stop.",
+    "description": "Keyboard shortcut description in the browser's shortcut settings."
+  },
+  "activeHeading": {
+    "message": "Active sync",
+    "description": "Popup heading shown while tabs are syncing."
+  },
+  "syncingTabs": {
+    "message": "Syncing $COUNT$ tabs",
+    "description": "Popup status line. COUNT is always 2 or more.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "Stop sync",
+    "description": "Button that stops syncing."
+  },
+  "syncSplitView": {
+    "message": "Sync split view",
+    "description": "Button that syncs the two tabs shown side by side in Chrome's split view."
+  },
+  "selectHeading": {
+    "message": "Select tabs to sync",
+    "description": "Popup heading above the list of open tabs."
+  },
+  "syncSelected": {
+    "message": "Sync selected tabs",
+    "description": "Button that starts syncing the checked tabs."
+  },
+  "noTabs": {
+    "message": "No tabs can be synced",
+    "description": "Shown when no open tab is a web page."
+  },
+  "untitled": {
+    "message": "Untitled",
+    "description": "Shown in place of a tab title when the page has none."
+  },
+  "windowLabel": {
+    "message": "Window $NUM$",
+    "description": "Header that groups tabs by browser window.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "Only web pages (http and https) can be synced.",
+    "description": "Error when a selected tab is not a web page."
+  },
+  "errNoHostAccess": {
+    "message": "Tab Scroll Sync no longer has access to one of these sites. Sync again to allow it.",
+    "description": "Error when the extension's access to a site was removed or never granted."
+  },
+  "errInjectFailed": {
+    "message": "One of these pages blocks extensions. Pick other tabs.",
+    "description": "Error when the browser refuses to run the extension on a page, for example a browser store page."
+  },
+  "errGeneric": {
+    "message": "Sync could not start. Try again.",
+    "description": "Fallback error."
+  },
+  "errAccessDenied": {
+    "message": "Site access was not allowed, so sync did not start.",
+    "description": "Error when the user declines the browser's site access prompt."
+  },
+  "allowAllSites": {
+    "message": "Allow on all sites",
+    "description": "Checkbox that grants the extension access to every website at once, so it never asks again."
+  },
+  "shortcutLabel": {
+    "message": "Shortcut: $KEY$",
+    "description": "Shows the keyboard shortcut the user set. KEY is the browser's text for the key combination, for example Ctrl+Shift+Y.",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "No keyboard shortcut set",
+    "description": "Shown when the user has not set a keyboard shortcut for the extension."
+  },
+  "changeShortcut": {
+    "message": "Set shortcut",
+    "description": "Link that opens the browser's keyboard shortcut settings."
+  }
+}

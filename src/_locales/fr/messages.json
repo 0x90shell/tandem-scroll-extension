@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tab Scroll Sync"
+  },
+  "extDescription": {
+    "message": "Faites défiler plusieurs onglets ensemble. Fonctionne uniquement dans les onglets que vous choisissez."
+  },
+  "commandQuickSync": {
+    "message": "Synchroniser les onglets : appuyer dans un onglet, puis dans un autre. Appuyer dans un onglet synchronisé pour arrêter."
+  },
+  "activeHeading": {
+    "message": "Synchronisation active"
+  },
+  "syncingTabs": {
+    "message": "Synchronisation de $COUNT$ onglets",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "Arrêter la synchronisation"
+  },
+  "syncSplitView": {
+    "message": "Synchroniser l'écran partagé"
+  },
+  "selectHeading": {
+    "message": "Sélectionnez les onglets à synchroniser"
+  },
+  "syncSelected": {
+    "message": "Synchroniser les onglets sélectionnés"
+  },
+  "noTabs": {
+    "message": "Aucun onglet ne peut être synchronisé"
+  },
+  "untitled": {
+    "message": "Sans titre"
+  },
+  "windowLabel": {
+    "message": "Fenêtre $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "Seules les pages Web (http et https) peuvent être synchronisées."
+  },
+  "errNoHostAccess": {
+    "message": "Tab Scroll Sync n'a plus accès à l'un de ces sites. Synchronisez à nouveau pour l'autoriser."
+  },
+  "errInjectFailed": {
+    "message": "L'une de ces pages bloque les extensions. Choisissez d'autres onglets."
+  },
+  "errGeneric": {
+    "message": "Impossible de démarrer la synchronisation. Veuillez réessayer."
+  },
+  "errAccessDenied": {
+    "message": "L'accès au site n'a pas été autorisé, la synchronisation n'a donc pas démarré."
+  },
+  "allowAllSites": {
+    "message": "Autoriser sur tous les sites"
+  },
+  "shortcutLabel": {
+    "message": "Raccourci : $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "Aucun raccourci clavier défini"
+  },
+  "changeShortcut": {
+    "message": "Définir le raccourci"
+  }
+}

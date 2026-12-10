@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tab Scroll Sync"
+  },
+  "extDescription": {
+    "message": "让两个或更多标签页同步滚动。仅在您选择的标签页中运行。"
+  },
+  "commandQuickSync": {
+    "message": "同步标签页：在一个标签页中按下，然后在另一个标签页中按下。在已同步的标签页中按下可停止。"
+  },
+  "activeHeading": {
+    "message": "正在同步"
+  },
+  "syncingTabs": {
+    "message": "正在同步 $COUNT$ 个标签页",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "停止同步"
+  },
+  "syncSplitView": {
+    "message": "同步分屏"
+  },
+  "selectHeading": {
+    "message": "选择要同步的标签页"
+  },
+  "syncSelected": {
+    "message": "同步所选标签页"
+  },
+  "noTabs": {
+    "message": "没有可同步的标签页"
+  },
+  "untitled": {
+    "message": "无标题"
+  },
+  "windowLabel": {
+    "message": "窗口 $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "只能同步网页（http 和 https）。"
+  },
+  "errNoHostAccess": {
+    "message": "Tab Scroll Sync 已无权访问其中某个网站。请再次同步以允许访问。"
+  },
+  "errInjectFailed": {
+    "message": "其中一个页面阻止了扩展程序。请选择其他标签页。"
+  },
+  "errGeneric": {
+    "message": "无法开始同步。请重试。"
+  },
+  "errAccessDenied": {
+    "message": "未授予网站访问权限，因此同步未开始。"
+  },
+  "allowAllSites": {
+    "message": "在所有网站上允许"
+  },
+  "shortcutLabel": {
+    "message": "快捷键：$KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "未设置键盘快捷键"
+  },
+  "changeShortcut": {
+    "message": "设置快捷键"
+  }
+}

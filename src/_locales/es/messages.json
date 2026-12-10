@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tab Scroll Sync"
+  },
+  "extDescription": {
+    "message": "Desplaza varias pestañas a la vez. Solo funciona en las pestañas que elijas."
+  },
+  "commandQuickSync": {
+    "message": "Sincronizar pestañas: pulsa en una pestaña y luego en otra. Pulsa en una pestaña sincronizada para detener."
+  },
+  "activeHeading": {
+    "message": "Sincronización activa"
+  },
+  "syncingTabs": {
+    "message": "Sincronizando $COUNT$ pestañas",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "Detener sincronización"
+  },
+  "syncSplitView": {
+    "message": "Sincronizar vista dividida"
+  },
+  "selectHeading": {
+    "message": "Selecciona las pestañas que quieres sincronizar"
+  },
+  "syncSelected": {
+    "message": "Sincronizar pestañas seleccionadas"
+  },
+  "noTabs": {
+    "message": "No hay pestañas que se puedan sincronizar"
+  },
+  "untitled": {
+    "message": "Sin título"
+  },
+  "windowLabel": {
+    "message": "Ventana $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "Solo se pueden sincronizar páginas web (http y https)."
+  },
+  "errNoHostAccess": {
+    "message": "Tab Scroll Sync ya no tiene acceso a uno de estos sitios. Vuelve a sincronizar para permitirlo."
+  },
+  "errInjectFailed": {
+    "message": "Una de estas páginas bloquea las extensiones. Elige otras pestañas."
+  },
+  "errGeneric": {
+    "message": "No se pudo iniciar la sincronización. Inténtalo de nuevo."
+  },
+  "errAccessDenied": {
+    "message": "No se permitió el acceso al sitio, así que la sincronización no se inició."
+  },
+  "allowAllSites": {
+    "message": "Permitir en todos los sitios"
+  },
+  "shortcutLabel": {
+    "message": "Atajo: $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "Sin atajo de teclado"
+  },
+  "changeShortcut": {
+    "message": "Definir atajo"
+  }
+}
