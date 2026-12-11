@@ -53,8 +53,8 @@ Synchronize Tab Scrolling.
 | Category | Tools |
 | Language | English. The name and summary also show in the 8 other locales from `_locales`. |
 | Store icon | `src/icons/icon128.png` (128x128). Google asks for 96x96 artwork with 16 px transparent padding. |
-| Screenshots | 1 to 5, 1280x800 (preferred) or 640x400. |
-| Small promo tile | 440x280. Optional, but listings without one rank lower. |
+| Screenshots | `store/screenshots/chrome-1-select-tabs.png`, `chrome-2-split-view-synced.png`, `chrome-3-site-access-prompt.png` (1280x800). |
+| Small promo tile | `store/promo-tile-440x280.png`. Optional, but listings without one rank lower. |
 | Homepage URL | The public repository URL. |
 | Support URL | The repository issues URL. |
 
@@ -115,7 +115,7 @@ The public URL of `PRIVACY.md` in the repository.
 | Homepage | The public repository URL. |
 | Support site | The repository issues URL. |
 | Privacy policy | Paste `PRIVACY.md`. AMO needs one only when data leaves the device, but it does no harm. |
-| Screenshots | 1280x800, or another size with a 1.6:1 ratio. |
+| Screenshots | `store/screenshots/firefox-1-select-tabs.png`, `firefox-2-synced.png` (1280x800). |
 | Compatibility | Firefox (desktop) only. Leave Android unticked. |
 
 ### Notes to reviewer
