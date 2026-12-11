@@ -1,9 +1,12 @@
 {
   "extName": {
-    "message": "Tab Scroll Sync"
+    "message": "Tandem Scroll: タブと分割ビューを同期"
+  },
+  "extShortName": {
+    "message": "Tandem Scroll"
   },
   "extDescription": {
-    "message": "複数のタブを一緒にスクロールします。選択したタブでのみ動作します。"
+    "message": "2つ以上のタブを同時にスクロールします。ページを並べて、または分割ビューで比較できます。選択したタブでのみ動作します。"
   },
   "commandQuickSync": {
     "message": "2つのタブでそれぞれ押すと同期します。同期中のタブで押すと停止します。"

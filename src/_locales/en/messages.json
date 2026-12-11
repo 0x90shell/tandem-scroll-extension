@@ -1,10 +1,14 @@
 {
   "extName": {
-    "message": "Tab Scroll Sync",
-    "description": "Extension name. Brand name: keep it in English in every locale."
+    "message": "Tandem Scroll: Sync Tabs and Split View",
+    "description": "Extension name. Keep \"Tandem Scroll\" in English; translate the rest. 45 characters or fewer."
+  },
+  "extShortName": {
+    "message": "Tandem Scroll",
+    "description": "Brand name for the toolbar button and popup title. Keep it in English."
   },
   "extDescription": {
-    "message": "Scroll two or more tabs together. Runs only in the tabs you choose.",
+    "message": "Sync scrolling across two or more tabs. Compare pages side by side or in split view. Runs only in the tabs you choose.",
     "description": "Store and extension-manager description. Chrome limit: 132 characters."
   },
   "commandQuickSync": {

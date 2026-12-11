@@ -1,9 +1,12 @@
 {
   "extName": {
-    "message": "Tab Scroll Sync"
+    "message": "Tandem Scroll: 탭과 분할 뷰 동기화"
+  },
+  "extShortName": {
+    "message": "Tandem Scroll"
   },
   "extDescription": {
-    "message": "둘 이상의 탭을 함께 스크롤합니다. 선택한 탭에서만 실행됩니다."
+    "message": "둘 이상의 탭을 함께 스크롤합니다. 페이지를 나란히 또는 분할 뷰에서 비교하세요. 선택한 탭에서만 실행됩니다."
   },
   "commandQuickSync": {
     "message": "두 탭에서 각각 누르면 동기화됩니다. 동기화된 탭에서 누르면 중지됩니다."

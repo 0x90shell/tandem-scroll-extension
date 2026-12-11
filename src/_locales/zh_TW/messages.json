@@ -1,9 +1,12 @@
 {
   "extName": {
-    "message": "Tab Scroll Sync"
+    "message": "Tandem Scroll: 同步分頁與分割畫面"
+  },
+  "extShortName": {
+    "message": "Tandem Scroll"
   },
   "extDescription": {
-    "message": "讓兩個或更多分頁同步捲動。僅在您選取的分頁中執行。"
+    "message": "讓兩個或更多分頁同步捲動。並排比較頁面，或在分割畫面中比較。僅在您選取的分頁中執行。"
   },
   "commandQuickSync": {
     "message": "在兩個分頁中分別按下即可同步。在已同步的分頁中按下即可停止。"

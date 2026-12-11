@@ -3,23 +3,34 @@
 Text to paste into the Chrome Web Store and addons.mozilla.org (AMO) dashboards.
 Keep this file in step with `src/_locales/en/messages.json` and `PRIVACY.md`.
 
+Internal note, do not paste: the Chrome spam rule flags a keyword used 5 or more
+times. Over the name, summary and description together, the counts are "sync" 4,
+"scroll" 4, "split view" 4, "side by side" 2 and "compare" 2. Keep each under 5
+when you edit. "Tab" is the subject of the extension and is not counted.
+
 ## Shared text
 
 ### Name
 
-Tab Scroll Sync
+Tandem Scroll: Sync Tabs and Split View
+
+The name comes from `extName` in `_locales`. Each store shows the translated name
+in the other 8 locales. Keep every translation at 45 characters or fewer: AMO
+allows 50, and its linter checks 45.
 
 ### Summary
 
-Scroll two or more tabs together. Runs only in the tabs you choose.
+Sync scrolling across two or more tabs. Compare pages side by side or in split
+view. Runs only in the tabs you choose.
 
 ### Description
 
-Tab Scroll Sync scrolls two or more tabs together. Scroll one tab, and the other
-tabs move to the same relative position. Use it to compare two versions of a
-document, read a translation next to the original, or review a diff in two tabs.
+Tandem Scroll moves two or more tabs together. Scroll one tab, and the other tabs
+go to the same relative position. Use it to compare two versions of a document,
+read a translation next to the original, or check a diff in two windows side by
+side.
 
-How to sync tabs:
+How to start:
 
 - Click the toolbar button, select two or more tabs and click "Sync selected tabs".
 - Or set a keyboard shortcut. Press it in one tab, then in another tab.
@@ -29,18 +40,16 @@ How to sync tabs:
 Built for privacy:
 
 - No site access at install. The extension asks for access only to the sites of
-  the tabs that you sync, and you can allow all sites in one step if you prefer.
-- The extension runs only in the tabs that you sync.
+  the tabs that you select, and you can allow all sites in one step if you prefer.
+- The extension runs only in the tabs that you select.
 - No data leaves your browser. No analytics, no tracking, no network requests.
 - Open source under the MIT license.
 
 Limits:
 
-- Pages that scroll an inner part of the page, such as many web apps, do not sync.
-- Only web pages (http and https) can sync.
-
-Tab Scroll Sync is an independent extension. It is not affiliated with
-Synchronize Tab Scrolling.
+- Pages where only an inner part of the page moves, such as many web apps, are not
+  supported.
+- Only web pages (http and https) work.
 
 ## Chrome Web Store
 
@@ -52,7 +61,7 @@ Synchronize Tab Scrolling.
 | Description | See "Description" above. |
 | Category | Tools |
 | Language | English. The name and summary also show in the 8 other locales from `_locales`. |
-| Store icon | `src/icons/icon128.png` (128x128). Google asks for 96x96 artwork with 16 px transparent padding. |
+| Store icon | `src/icons/icon128.png` (128x128). The store asks for 96x96 artwork with 16 px transparent padding. |
 | Screenshots | `store/screenshots/chrome-1-select-tabs.png`, `chrome-2-split-view-synced.png`, `chrome-3-site-access-prompt.png` (1280x800). |
 | Small promo tile | `store/promo-tile-440x280.png`. Optional, but listings without one rank lower. |
 | Homepage URL | The public repository URL. |
@@ -62,7 +71,7 @@ Synchronize Tab Scrolling.
 
 **Single purpose**
 
-Tab Scroll Sync synchronizes the vertical scroll position of two or more browser
+Tandem Scroll synchronizes the vertical scroll position of two or more browser
 tabs that the user selects, so that scrolling one tab scrolls the others.
 
 **Permission justifications**
@@ -106,11 +115,11 @@ The public URL of `PRIVACY.md` in the repository.
 
 | Field | Value |
 | --- | --- |
-| Name | Tab Scroll Sync |
+| Name | From the manifest (`extName`). See "Name" above. |
 | Summary | See "Summary" above. |
 | Description | See "Description" above. |
 | Categories | Tabs (up to 2 are allowed; check the list in the submission form) |
-| Tags | tabs, scroll, sync, compare, split view |
+| Tags | scroll sync, sync scrolling, split view, side by side, compare |
 | License | MIT |
 | Homepage | The public repository URL. |
 | Support site | The repository issues URL. |

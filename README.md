@@ -1,6 +1,6 @@
-# Tab Scroll Sync
+# Tandem Scroll
 
-Tab Scroll Sync scrolls two or more browser tabs together. When you scroll one
+Tandem Scroll scrolls two or more browser tabs together. When you scroll one
 synced tab, the other synced tabs move to the same relative position. It works in
 Chrome and Firefox.
 
@@ -8,9 +8,6 @@ The extension asks for no site access when you install it. It asks only for the
 sites of the tabs that you sync, and it runs only in those tabs. Chrome still shows
 a "Read your browsing history" warning at install, because the popup lists the
 titles and addresses of your open tabs.
-
-Tab Scroll Sync is an independent extension. It is not affiliated with
-Synchronize Tab Scrolling.
 
 ## Requirements
 
@@ -20,7 +17,7 @@ Synchronize Tab Scrolling.
 
 ## Sync tabs from the toolbar
 
-1. Click the Tab Scroll Sync button on the toolbar.
+1. Click the Tandem Scroll button on the toolbar.
 2. Select two or more tabs in the list.
 3. Click **Sync selected tabs**.
 4. If the browser asks for site access, click **Allow**.
@@ -41,7 +38,7 @@ The badge on the toolbar button shows the state of the current tab:
 The shortcut has no default key. Set one first:
 
 1. Open the popup and click **Set shortcut**.
-2. Set a key combination for Tab Scroll Sync.
+2. Set a key combination for Tandem Scroll.
 
 Then use it:
 
@@ -62,14 +59,17 @@ Rules for the key combination:
 - Firefox keeps its own shortcuts. For example, Ctrl+Shift+Y opens Downloads in
   Firefox, so it does not reach the extension. Alt+Shift+Y works.
 
-## Chrome split view
+## Split view
 
 If the current tab is in a Chrome split view, the popup selects the tabs of that
 split view for you. It also shows a **Sync split view** button.
 
-In a split view, one shortcut press syncs all the tabs in the split view, if you
-already allowed the sites of the other tabs. If you did not, press the shortcut
-again in the other tab.
+In a Chrome split view, one shortcut press syncs all the tabs in the split view,
+if you already allowed the sites of the other tabs. If you did not, press the
+shortcut again in the other tab.
+
+In Firefox, the popup may not select the tabs of a split view for you. Select
+them in the list, or press the shortcut in each tab.
 
 ## Site access
 
@@ -84,8 +84,8 @@ again. This is not tested in Firefox.
 
 You can also change site access in the browser settings:
 
-- Chrome: open `chrome://extensions`, then **Details** for Tab Scroll Sync.
-- Firefox: open `about:addons`, then the **Permissions** tab of Tab Scroll Sync.
+- Chrome: open `chrome://extensions`, then **Details** for Tandem Scroll.
+- Firefox: open `about:addons`, then the **Permissions** tab of Tandem Scroll.
 
 If you remove access to a site while a sync runs, the tabs of that site stop
 syncing.
@@ -94,7 +94,7 @@ syncing.
 
 - Firefox puts the button on the toolbar when you install the extension.
 - Chrome cannot do this for an extension. Click the puzzle-piece icon on the
-  toolbar, then click the pin next to Tab Scroll Sync.
+  toolbar, then click the pin next to Tandem Scroll.
 
 ## Limits
 

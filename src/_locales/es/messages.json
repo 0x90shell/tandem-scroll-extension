@@ -1,9 +1,12 @@
 {
   "extName": {
-    "message": "Tab Scroll Sync"
+    "message": "Tandem Scroll: Sync pestañas y vista dividida"
+  },
+  "extShortName": {
+    "message": "Tandem Scroll"
   },
   "extDescription": {
-    "message": "Desplaza varias pestañas a la vez. Solo funciona en las pestañas que elijas."
+    "message": "Desplaza dos o más pestañas a la vez. Compara páginas en paralelo o en vista dividida. Solo funciona en las pestañas que elijas."
   },
   "commandQuickSync": {
     "message": "Pulsa en dos pestañas para sincronizarlas. Pulsa en una pestaña sincronizada para detener la sincronización."

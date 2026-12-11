@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build dist/<browser>/ and dist/tab-scroll-sync-<browser>-<version>.zip for each browser.
+# Build dist/<browser>/ and dist/tandem-scroll-<browser>-<version>.zip for each browser.
 # The manifest is manifest/base.json deep-merged with manifest/<browser>.json.
 # Zips are reproducible: fixed file times (SOURCE_DATE_EPOCH, default the last
 # commit time), fixed file modes, sorted entries, no extra attributes.
@@ -21,7 +21,7 @@ for browser in chrome firefox; do
   (cd "$root/src" && find . -type f ! -name '.*' -exec cp --parents {} "$out/" \;)
   jq -s '.[0] * .[1]' "$root/manifest/base.json" "$root/manifest/$browser.json" > "$out/manifest.json"
   find "$out" -type f -exec chmod 644 {} + -exec touch -d "@$epoch" {} +
-  zip_path="$dist/tab-scroll-sync-$browser-$version.zip"
+  zip_path="$dist/tandem-scroll-$browser-$version.zip"
   (cd "$out" && find . -type f | LC_ALL=C sort | TZ=UTC zip -qX -D "$zip_path" -@)
   echo "built $zip_path"
 done

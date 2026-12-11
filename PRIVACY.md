@@ -1,8 +1,8 @@
-# Privacy policy for Tab Scroll Sync
+# Privacy policy for Tandem Scroll
 
 Effective date: 10 December 2026
 
-Tab Scroll Sync collects no personal data. It sends no data out of your browser,
+Tandem Scroll collects no personal data. It sends no data out of your browser,
 and it makes no network requests. It has no analytics, no tracking and no ads.
 
 ## Data the extension reads

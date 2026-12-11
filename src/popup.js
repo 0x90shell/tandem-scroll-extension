@@ -76,7 +76,7 @@ async function showSetup() {
   renderTabs(tabs);
 
   // Offer the split view that the current tab is part of, if any.
-  // splitViewId is Chrome only; -1 means the tab is not in a split view.
+  // Older browsers have no splitViewId; -1 means the tab is not in a split view.
   const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
   const splitViewId = active && typeof active.splitViewId === "number" ? active.splitViewId : -1;
   splitTabIds = splitViewId === -1 ? [] : tabs

@@ -1,9 +1,12 @@
 {
   "extName": {
-    "message": "Tab Scroll Sync"
+    "message": "Tandem Scroll: Tab-Sync & geteilte Ansicht"
+  },
+  "extShortName": {
+    "message": "Tandem Scroll"
   },
   "extDescription": {
-    "message": "Mehrere Tabs gemeinsam scrollen. Läuft nur in den Tabs, die Sie auswählen."
+    "message": "Zwei oder mehr Tabs synchron scrollen. Seiten nebeneinander oder in geteilter Ansicht vergleichen. Läuft nur in ausgewählten Tabs."
   },
   "commandQuickSync": {
     "message": "In zwei Tabs drücken, um sie zu synchronisieren. In einem synchronisierten Tab drücken, um zu beenden."

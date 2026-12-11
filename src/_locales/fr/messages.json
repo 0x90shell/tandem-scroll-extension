@@ -1,9 +1,12 @@
 {
   "extName": {
-    "message": "Tab Scroll Sync"
+    "message": "Tandem Scroll: Sync onglets, vue fractionnée"
+  },
+  "extShortName": {
+    "message": "Tandem Scroll"
   },
   "extDescription": {
-    "message": "Faites défiler plusieurs onglets ensemble. Fonctionne uniquement dans les onglets que vous choisissez."
+    "message": "Faites défiler deux onglets ou plus ensemble. Comparez-les côte à côte ou en vue fractionnée. Seulement dans les onglets choisis."
   },
   "commandQuickSync": {
     "message": "Appuyer dans deux onglets pour les synchroniser. Appuyer dans un onglet synchronisé pour arrêter."
