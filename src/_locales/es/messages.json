@@ -79,5 +79,8 @@
   },
   "changeShortcut": {
     "message": "Definir"
+  },
+  "locale": {
+    "message": "es"
   }
 }

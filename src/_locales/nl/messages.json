@@ -79,5 +79,8 @@
   },
   "changeShortcut": {
     "message": "Sneltoets instellen"
+  },
+  "locale": {
+    "message": "nl"
   }
 }

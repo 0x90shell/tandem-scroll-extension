@@ -20,7 +20,9 @@ function $(id) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  document.documentElement.lang = i18n("@@ui_locale").replace("_", "-");
+  // Tag of the translation in use. @@ui_locale is the browser's language, which
+  // is wrong when the text falls back to English.
+  document.documentElement.lang = i18n("locale");
   document.querySelectorAll("[data-i18n]").forEach(function (el) {
     el.textContent = i18n(el.dataset.i18n);
   });

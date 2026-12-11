@@ -88,7 +88,8 @@ You can also change site access in the browser settings:
 
 The popup uses the language of the browser, in 18 languages, and follows its
 light or dark setting. To change the language, change the language of the
-browser.
+browser. Portugal gets the Brazilian Portuguese text. Other languages get
+English.
 
 ## Pin the button to the toolbar
 

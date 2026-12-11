@@ -79,5 +79,8 @@
   },
   "changeShortcut": {
     "message": "शॉर्टकट सेट करें"
+  },
+  "locale": {
+    "message": "hi"
   }
 }

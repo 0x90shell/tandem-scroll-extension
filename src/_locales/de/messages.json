@@ -79,5 +79,8 @@
   },
   "changeShortcut": {
     "message": "Festlegen"
+  },
+  "locale": {
+    "message": "de"
   }
 }

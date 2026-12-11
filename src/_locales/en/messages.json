@@ -100,5 +100,9 @@
   "changeShortcut": {
     "message": "Set shortcut",
     "description": "Link that opens the browser's keyboard shortcut settings."
+  },
+  "locale": {
+    "message": "en",
+    "description": "Language tag of this translation, set on the popup page. Do not translate."
   }
 }

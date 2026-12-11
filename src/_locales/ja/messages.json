@@ -79,5 +79,8 @@
   },
   "changeShortcut": {
     "message": "設定"
+  },
+  "locale": {
+    "message": "ja"
   }
 }

@@ -79,5 +79,8 @@
   },
   "changeShortcut": {
     "message": "단축키 설정"
+  },
+  "locale": {
+    "message": "ko"
   }
 }

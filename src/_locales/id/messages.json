@@ -79,5 +79,8 @@
   },
   "changeShortcut": {
     "message": "Atur pintasan"
+  },
+  "locale": {
+    "message": "id"
   }
 }
