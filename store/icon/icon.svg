@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- 48 and 128 px: 96x96 artwork with 16 px transparent padding. Two pages with
+       text lines; the same band highlighted on both. -->
+  <rect x="16" y="16" width="96" height="96" rx="20" fill="#2563eb"/>
+  <rect x="28" y="30" width="30" height="68" rx="5" fill="#fff"/>
+  <rect x="70" y="30" width="30" height="68" rx="5" fill="#fff"/>
+  <g fill="#cbd5e1">
+    <rect x="33" y="37" width="20" height="3" rx="1.5"/>
+    <rect x="33" y="44" width="16" height="3" rx="1.5"/>
+    <rect x="33" y="83" width="20" height="3" rx="1.5"/>
+    <rect x="33" y="90" width="14" height="3" rx="1.5"/>
+    <rect x="75" y="37" width="20" height="3" rx="1.5"/>
+    <rect x="75" y="44" width="16" height="3" rx="1.5"/>
+    <rect x="75" y="83" width="20" height="3" rx="1.5"/>
+    <rect x="75" y="90" width="14" height="3" rx="1.5"/>
+  </g>
+  <rect x="28" y="54" width="30" height="20" fill="#facc15"/>
+  <rect x="70" y="54" width="30" height="20" fill="#facc15"/>
+</svg>

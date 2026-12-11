@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280">
+  <!-- Chrome Web Store small promo tile, 440x280. Artwork from icon.svg. -->
+  <rect width="440" height="280" fill="#0f172a"/>
+  <g transform="translate(28 84) scale(1.167)">
+    <rect x="0" y="0" width="96" height="96" rx="20" fill="#2563eb"/>
+    <rect x="12" y="14" width="30" height="68" rx="5" fill="#fff"/>
+    <rect x="54" y="14" width="30" height="68" rx="5" fill="#fff"/>
+    <g fill="#cbd5e1">
+      <rect x="17" y="21" width="20" height="3" rx="1.5"/>
+      <rect x="17" y="28" width="16" height="3" rx="1.5"/>
+      <rect x="17" y="67" width="20" height="3" rx="1.5"/>
+      <rect x="17" y="74" width="14" height="3" rx="1.5"/>
+      <rect x="59" y="21" width="20" height="3" rx="1.5"/>
+      <rect x="59" y="28" width="16" height="3" rx="1.5"/>
+      <rect x="59" y="67" width="20" height="3" rx="1.5"/>
+      <rect x="59" y="74" width="14" height="3" rx="1.5"/>
+    </g>
+    <rect x="12" y="38" width="30" height="20" fill="#facc15"/>
+    <rect x="54" y="38" width="30" height="20" fill="#facc15"/>
+  </g>
+  <text x="158" y="132" font-family="Inter" font-weight="700" font-size="31" fill="#ffffff">Tab Scroll Sync</text>
+  <text x="158" y="162" font-family="Inter" font-size="15" fill="#cbd5e1">Scroll two or more tabs together.</text>
+  <text x="158" y="185" font-family="Inter" font-size="15" fill="#cbd5e1">Runs only in the tabs you choose.</text>
+</svg>
