@@ -1,0 +1,136 @@
+# Store listings
+
+Text to paste into the Chrome Web Store and addons.mozilla.org (AMO) dashboards.
+Keep this file in step with `src/_locales/en/messages.json` and `PRIVACY.md`.
+
+## Shared text
+
+### Name
+
+Tab Scroll Sync
+
+### Summary
+
+Scroll two or more tabs together. Runs only in the tabs you choose.
+
+### Description
+
+Tab Scroll Sync scrolls two or more tabs together. Scroll one tab, and the other
+tabs move to the same relative position. Use it to compare two versions of a
+document, read a translation next to the original, or review a diff in two tabs.
+
+How to sync tabs:
+
+- Click the toolbar button, select two or more tabs and click "Sync selected tabs".
+- Or set a keyboard shortcut. Press it in one tab, then in another tab.
+- In a Chrome split view, the popup selects both tabs for you. If you already
+  allowed both sites, one shortcut press syncs the split view.
+
+Built for privacy:
+
+- No site access at install. The extension asks for access only to the sites of
+  the tabs that you sync, and you can allow all sites in one step if you prefer.
+- The extension runs only in the tabs that you sync.
+- No data leaves your browser. No analytics, no tracking, no network requests.
+- Open source under the MIT license.
+
+Limits:
+
+- Pages that scroll an inner part of the page, such as many web apps, do not sync.
+- Only web pages (http and https) can sync.
+
+Tab Scroll Sync is an independent extension. It is not affiliated with
+Synchronize Tab Scrolling.
+
+## Chrome Web Store
+
+### Store listing tab
+
+| Field | Value |
+| --- | --- |
+| Summary | From the manifest (`extDescription`). See "Summary" above. |
+| Description | See "Description" above. |
+| Category | Tools |
+| Language | English. The name and summary also show in the 8 other locales from `_locales`. |
+| Store icon | `src/icons/icon128.png` (128x128). Google asks for 96x96 artwork with 16 px transparent padding. |
+| Screenshots | 1 to 5, 1280x800 (preferred) or 640x400. |
+| Small promo tile | 440x280. Optional, but listings without one rank lower. |
+| Homepage URL | The public repository URL. |
+| Support URL | The repository issues URL. |
+
+### Privacy practices tab
+
+**Single purpose**
+
+Tab Scroll Sync synchronizes the vertical scroll position of two or more browser
+tabs that the user selects, so that scrolling one tab scrolls the others.
+
+**Permission justifications**
+
+| Permission | Justification |
+| --- | --- |
+| `tabs` | The popup lists the user's open tabs by title and address, so that the user can select which tabs to sync. The extension also reads the address of a synced tab to check that it is a web page before it adds the scroll script. Tab data stays in the browser and is not stored or sent. |
+| `scripting` | The extension adds a small content script to each tab that the user syncs. The script reads the scroll position and page height and applies the scroll position from the other synced tabs. It is added only to tabs that the user selects, never to all pages. |
+| `activeTab` | The keyboard shortcut syncs tabs without site access. Each press gives the extension temporary access to the tab where the user presses it. The extension then adds the scroll script to that tab. |
+| `storage` | The extension keeps the IDs of the synced tabs in `chrome.storage.session`, so the sync continues when Chrome stops the idle service worker. The data is in memory only and is deleted when the browser closes. |
+| Host permissions (optional `http://*/*`, `https://*/*`) | Optional, not granted at install. When the user syncs tabs, the extension asks for access to the sites of those tabs only, so that it can add the scroll script. The user can also choose "Allow on all sites" in the popup to grant all sites at once. |
+
+**Remote code**
+
+No, I am not using remote code. All code is in the package.
+
+**Data usage**
+
+Tick **Web history**. The popup reads the titles and addresses of open tabs. The
+Chrome Web Store user data FAQ says that extensions must disclose data they handle
+"even when data is processed or stored locally", and it counts information about
+the websites that a user visits as browsing activity. Tick no other type.
+
+Tick all three certifications:
+
+- I do not sell or transfer user data to third parties, outside of the approved
+  use cases.
+- I do not use or transfer user data for purposes that are unrelated to my item's
+  single purpose.
+- I do not use or transfer user data to determine creditworthiness or for lending
+  purposes.
+
+The extension uses the tab data only for its user-facing purpose (the tab list in
+the popup), which meets the Limited Use rule.
+
+**Privacy policy URL**
+
+The public URL of `PRIVACY.md` in the repository.
+
+## AMO (addons.mozilla.org)
+
+| Field | Value |
+| --- | --- |
+| Name | Tab Scroll Sync |
+| Summary | See "Summary" above. |
+| Description | See "Description" above. |
+| Categories | Tabs (up to 2 are allowed; check the list in the submission form) |
+| Tags | tabs, scroll, sync, compare, split view |
+| License | MIT |
+| Homepage | The public repository URL. |
+| Support site | The repository issues URL. |
+| Privacy policy | Paste `PRIVACY.md`. AMO needs one only when data leaves the device, but it does no harm. |
+| Screenshots | 1280x800, or another size with a 1.6:1 ratio. |
+| Compatibility | Firefox (desktop) only. Leave Android unticked. |
+
+### Notes to reviewer
+
+The package is plain, unminified JavaScript, copied as is from `src/`. The only
+generated file is `manifest.json`: `build.sh` merges `manifest/base.json` with
+`manifest/firefox.json` using `jq`. No bundler, minifier or other build tool is used.
+
+To test:
+
+1. Open two web pages in two tabs.
+2. Click the toolbar button, select both tabs and click "Sync selected tabs".
+3. Allow site access when Firefox asks.
+4. Scroll one tab. The other tab moves to the same relative position.
+
+The extension has no host permissions at install. It asks for optional access per
+site when the user syncs tabs. The keyboard shortcut has no default key: set one in
+Manage Extension Shortcuts to test it.
