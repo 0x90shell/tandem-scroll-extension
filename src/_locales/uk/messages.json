@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tandem Scroll"
+  },
+  "extDescription": {
+    "message": "Синхронна прокрутка двох чи більше вкладок. Порівнюйте сторінки поруч або в паралельному перегляді. Працює лише у вибраних вкладках."
+  },
+  "commandQuickSync": {
+    "message": "Натисніть у двох вкладках, щоб синхронізувати їх. Натисніть у синхронізованій вкладці, щоб зупинити."
+  },
+  "activeHeading": {
+    "message": "Активна синхронізація"
+  },
+  "activeTabCount": {
+    "message": "Синхронізовано вкладок: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "Зупинити синхронізацію"
+  },
+  "syncSplitView": {
+    "message": "Синхронізувати паралельний перегляд"
+  },
+  "selectHeading": {
+    "message": "Виберіть вкладки для синхронізації"
+  },
+  "syncSelected": {
+    "message": "Синхронізувати вибрані вкладки"
+  },
+  "noTabs": {
+    "message": "Немає вкладок, які можна синхронізувати"
+  },
+  "untitled": {
+    "message": "Без назви"
+  },
+  "windowLabel": {
+    "message": "Вікно $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "Синхронізувати можна лише веб-сторінки (http і https)."
+  },
+  "errNoSiteAccess": {
+    "message": "Доступ до сайту для однієї з цих вкладок скасовано. Синхронізуйте знову, щоб дозволити його."
+  },
+  "errInjectFailed": {
+    "message": "Одна з цих сторінок блокує розширення. Виберіть інші вкладки."
+  },
+  "errGeneric": {
+    "message": "Не вдалося почати синхронізацію. Спробуйте ще раз."
+  },
+  "errAccessDenied": {
+    "message": "Доступ до сайту не надано, тому синхронізацію не розпочато."
+  },
+  "allowAllSites": {
+    "message": "Дозволити на всіх сайтах"
+  },
+  "shortcutLabel": {
+    "message": "Комбінація клавіш: $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "Комбінацію клавіш не задано"
+  },
+  "changeShortcut": {
+    "message": "Задати"
+  }
+}

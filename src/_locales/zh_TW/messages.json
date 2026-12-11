@@ -3,7 +3,7 @@
     "message": "Tandem Scroll"
   },
   "extDescription": {
-    "message": "讓兩個或更多分頁同步捲動。並排比較頁面，或在分割畫面中比較。僅在您選取的分頁中執行。"
+    "message": "讓兩個或更多分頁同步捲動。並排比較頁面，或在分割畫面中比較。僅在你選取的分頁中執行。"
   },
   "commandQuickSync": {
     "message": "在兩個分頁中分別按下即可同步。在已同步的分頁中按下即可停止。"
@@ -66,7 +66,7 @@
     "message": "允許在所有網站上執行"
   },
   "shortcutLabel": {
-    "message": "快速鍵：$KEY$",
+    "message": "鍵盤快速鍵：$KEY$",
     "placeholders": {
       "key": {
         "content": "$1",
@@ -78,6 +78,6 @@
     "message": "未設定鍵盤快速鍵"
   },
   "changeShortcut": {
-    "message": "設定快速鍵"
+    "message": "設定鍵盤快速鍵"
   }
 }

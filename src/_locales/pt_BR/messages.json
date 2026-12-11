@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tandem Scroll"
+  },
+  "extDescription": {
+    "message": "Sincronize a rolagem de duas ou mais guias. Compare páginas lado a lado ou em visualização dividida. Só atua nas guias escolhidas."
+  },
+  "commandQuickSync": {
+    "message": "Pressione em duas guias para sincronizá-las. Pressione em uma guia sincronizada para parar."
+  },
+  "activeHeading": {
+    "message": "Sincronização ativa"
+  },
+  "activeTabCount": {
+    "message": "Sincronizando $COUNT$ guias",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "Parar sincronização"
+  },
+  "syncSplitView": {
+    "message": "Sincronizar visualização dividida"
+  },
+  "selectHeading": {
+    "message": "Selecione as guias para sincronizar"
+  },
+  "syncSelected": {
+    "message": "Sincronizar guias selecionadas"
+  },
+  "noTabs": {
+    "message": "Nenhuma guia pode ser sincronizada"
+  },
+  "untitled": {
+    "message": "Sem título"
+  },
+  "windowLabel": {
+    "message": "Janela $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "Só é possível sincronizar páginas da Web (http e https)."
+  },
+  "errNoSiteAccess": {
+    "message": "O acesso ao site foi removido de uma destas guias. Sincronize novamente para permitir."
+  },
+  "errInjectFailed": {
+    "message": "Uma destas páginas bloqueia extensões. Escolha outras guias."
+  },
+  "errGeneric": {
+    "message": "Não foi possível iniciar a sincronização. Tente novamente."
+  },
+  "errAccessDenied": {
+    "message": "O acesso ao site não foi permitido, então a sincronização não foi iniciada."
+  },
+  "allowAllSites": {
+    "message": "Permitir em todos os sites"
+  },
+  "shortcutLabel": {
+    "message": "Atalho: $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "Nenhum atalho definido"
+  },
+  "changeShortcut": {
+    "message": "Definir atalho"
+  }
+}

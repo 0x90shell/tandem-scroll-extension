@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tandem Scroll"
+  },
+  "extDescription": {
+    "message": "Scroll synchroon in 2+ tabbladen. Vergelijk pagina's naast elkaar of in gesplitste weergave. Werkt alleen in gekozen tabbladen."
+  },
+  "commandQuickSync": {
+    "message": "Druk in twee tabbladen om ze te synchroniseren. Druk in een gesynchroniseerd tabblad om te stoppen."
+  },
+  "activeHeading": {
+    "message": "Actieve synchronisatie"
+  },
+  "activeTabCount": {
+    "message": "$COUNT$ tabbladen worden gesynchroniseerd",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "Synchronisatie stoppen"
+  },
+  "syncSplitView": {
+    "message": "Gesplitste weergave synchroniseren"
+  },
+  "selectHeading": {
+    "message": "Tabbladen kiezen om te synchroniseren"
+  },
+  "syncSelected": {
+    "message": "Geselecteerde tabbladen synchroniseren"
+  },
+  "noTabs": {
+    "message": "Geen tabbladen om te synchroniseren"
+  },
+  "untitled": {
+    "message": "Naamloos"
+  },
+  "windowLabel": {
+    "message": "Venster $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "Alleen webpagina's (http en https) kunnen worden gesynchroniseerd."
+  },
+  "errNoSiteAccess": {
+    "message": "De sitetoegang is verwijderd voor een van deze tabbladen. Synchroniseer opnieuw om toegang toe te staan."
+  },
+  "errInjectFailed": {
+    "message": "Een van deze pagina's blokkeert extensies. Kies andere tabbladen."
+  },
+  "errGeneric": {
+    "message": "Synchronisatie kan niet worden gestart. Probeer het opnieuw."
+  },
+  "errAccessDenied": {
+    "message": "Sitetoegang is niet toegestaan, dus de synchronisatie is niet gestart."
+  },
+  "allowAllSites": {
+    "message": "Toestaan op alle sites"
+  },
+  "shortcutLabel": {
+    "message": "Sneltoets: $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "Geen sneltoets ingesteld"
+  },
+  "changeShortcut": {
+    "message": "Sneltoets instellen"
+  }
+}

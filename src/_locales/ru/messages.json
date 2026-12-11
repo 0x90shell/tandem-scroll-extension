@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tandem Scroll"
+  },
+  "extDescription": {
+    "message": "Синхронная прокрутка двух и более вкладок. Сравнивайте их рядом или в параллельном просмотре. Работает только в выбранных вкладках."
+  },
+  "commandQuickSync": {
+    "message": "Нажмите в двух вкладках, чтобы синхронизировать их. Нажмите в синхронизированной вкладке, чтобы остановить."
+  },
+  "activeHeading": {
+    "message": "Активная синхронизация"
+  },
+  "activeTabCount": {
+    "message": "Синхронизируется вкладок: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "Остановить синхронизацию"
+  },
+  "syncSplitView": {
+    "message": "Синхронизировать обе вкладки"
+  },
+  "selectHeading": {
+    "message": "Выберите вкладки"
+  },
+  "syncSelected": {
+    "message": "Синхронизировать выбранные вкладки"
+  },
+  "noTabs": {
+    "message": "Нет вкладок для синхронизации"
+  },
+  "untitled": {
+    "message": "Без названия"
+  },
+  "windowLabel": {
+    "message": "Окно $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "Синхронизировать можно только веб-страницы (http и https)."
+  },
+  "errNoSiteAccess": {
+    "message": "Доступ к сайту был отозван для одной из этих вкладок. Запустите синхронизацию снова, чтобы разрешить его."
+  },
+  "errInjectFailed": {
+    "message": "Одна из этих страниц блокирует расширения. Выберите другие вкладки."
+  },
+  "errGeneric": {
+    "message": "Не удалось запустить синхронизацию. Повторите попытку."
+  },
+  "errAccessDenied": {
+    "message": "Доступ к сайту не разрешен, поэтому синхронизация не запущена."
+  },
+  "allowAllSites": {
+    "message": "Разрешить на всех сайтах"
+  },
+  "shortcutLabel": {
+    "message": "Клавиши: $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "Клавиши не заданы"
+  },
+  "changeShortcut": {
+    "message": "Задать"
+  }
+}

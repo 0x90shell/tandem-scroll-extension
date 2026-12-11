@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tandem Scroll"
+  },
+  "extDescription": {
+    "message": "Cuộn đồng bộ trên hai thẻ trở lên. So sánh trang cạnh nhau hoặc ở chế độ màn hình chia đôi. Chỉ chạy trong các thẻ bạn chọn."
+  },
+  "commandQuickSync": {
+    "message": "Nhấn trong hai thẻ để đồng bộ hoá. Nhấn trong thẻ đã đồng bộ để dừng."
+  },
+  "activeHeading": {
+    "message": "Đang đồng bộ hoá"
+  },
+  "activeTabCount": {
+    "message": "Đang đồng bộ hoá $COUNT$ thẻ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "Dừng đồng bộ hoá"
+  },
+  "syncSplitView": {
+    "message": "Đồng bộ hoá màn hình chia đôi"
+  },
+  "selectHeading": {
+    "message": "Chọn thẻ để đồng bộ hoá"
+  },
+  "syncSelected": {
+    "message": "Đồng bộ hoá thẻ đã chọn"
+  },
+  "noTabs": {
+    "message": "Không có thẻ nào có thể đồng bộ hoá"
+  },
+  "untitled": {
+    "message": "Không có tiêu đề"
+  },
+  "windowLabel": {
+    "message": "Cửa sổ $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "Chỉ các trang web (http và https) mới có thể đồng bộ hoá."
+  },
+  "errNoSiteAccess": {
+    "message": "Quyền truy cập trang web đã bị xoá cho một trong các thẻ này. Hãy đồng bộ hoá lại để cho phép."
+  },
+  "errInjectFailed": {
+    "message": "Một trong các trang này chặn tiện ích. Hãy chọn thẻ khác."
+  },
+  "errGeneric": {
+    "message": "Không thể bắt đầu đồng bộ hoá. Hãy thử lại."
+  },
+  "errAccessDenied": {
+    "message": "Quyền truy cập trang web không được cho phép nên quá trình đồng bộ hoá chưa bắt đầu."
+  },
+  "allowAllSites": {
+    "message": "Cho phép trên tất cả các trang web"
+  },
+  "shortcutLabel": {
+    "message": "Phím tắt: $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "Chưa đặt phím tắt"
+  },
+  "changeShortcut": {
+    "message": "Đặt phím tắt"
+  }
+}

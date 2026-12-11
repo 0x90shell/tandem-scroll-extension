@@ -59,7 +59,7 @@ Limits:
 | Summary | From the manifest (`extDescription`). See "Summary" above. |
 | Description | See "Description" above. |
 | Category | Tools |
-| Language | English. The name and summary also show in the 8 other locales from `_locales`. |
+| Language | English. The summary also shows in the 17 other locales from `_locales`. |
 | Store icon | `src/icons/icon128.png` (128x128). The store asks for 96x96 artwork with 16 px transparent padding. |
 | Screenshots | `store/screenshots/chrome-1-select-tabs.png`, `chrome-2-split-view-synced.png`, `chrome-3-site-access-prompt.png` (1280x800). |
 | Small promo tile | `store/promo-tile-440x280.png`. Optional, but listings without one rank lower. |

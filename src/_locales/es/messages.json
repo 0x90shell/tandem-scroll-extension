@@ -3,7 +3,7 @@
     "message": "Tandem Scroll"
   },
   "extDescription": {
-    "message": "Desplaza dos o más pestañas a la vez. Compara páginas en paralelo o en vista dividida. Solo funciona en las pestañas que elijas."
+    "message": "Sincroniza el desplazamiento de dos o más pestañas, también en vista dividida. Solo funciona en las pestañas que elijas."
   },
   "commandQuickSync": {
     "message": "Pulsa en dos pestañas para sincronizarlas. Pulsa en una pestaña sincronizada para detener la sincronización."
@@ -27,7 +27,7 @@
     "message": "Sincronizar vista dividida"
   },
   "selectHeading": {
-    "message": "Selecciona las pestañas que quieres sincronizar"
+    "message": "Elige las pestañas que sincronizar"
   },
   "syncSelected": {
     "message": "Sincronizar pestañas seleccionadas"
@@ -75,9 +75,9 @@
     }
   },
   "shortcutNotSet": {
-    "message": "No hay ninguna combinación de teclas definida"
+    "message": "Sin combinación de teclas"
   },
   "changeShortcut": {
-    "message": "Definir combinación de teclas"
+    "message": "Definir"
   }
 }

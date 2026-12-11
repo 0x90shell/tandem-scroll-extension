@@ -3,10 +3,10 @@
     "message": "Tandem Scroll"
   },
   "extDescription": {
-    "message": "Faites défiler deux onglets ou plus ensemble. Comparez-les côte à côte ou en vue fractionnée. Seulement dans les onglets choisis."
+    "message": "Faites défiler deux onglets ou plus ensemble, côte à côte ou en vue fractionnée. Ne fonctionne que dans les onglets choisis."
   },
   "commandQuickSync": {
-    "message": "Appuyer dans deux onglets pour les synchroniser. Appuyer dans un onglet synchronisé pour arrêter."
+    "message": "Appuyez dans deux onglets pour les synchroniser. Appuyez dans un onglet synchronisé pour arrêter."
   },
   "activeHeading": {
     "message": "Synchronisation active"
@@ -75,7 +75,7 @@
     }
   },
   "shortcutNotSet": {
-    "message": "Aucun raccourci clavier défini"
+    "message": "Aucun raccourci défini"
   },
   "changeShortcut": {
     "message": "Définir le raccourci"

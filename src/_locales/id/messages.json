@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tandem Scroll"
+  },
+  "extDescription": {
+    "message": "Sinkronkan gulir dua tab atau lebih. Bandingkan halaman berdampingan atau dalam tampilan terpisah. Hanya aktif di tab yang dipilih."
+  },
+  "commandQuickSync": {
+    "message": "Tekan di dua tab untuk menyinkronkannya. Tekan di tab yang tersinkron untuk berhenti."
+  },
+  "activeHeading": {
+    "message": "Sinkronisasi aktif"
+  },
+  "activeTabCount": {
+    "message": "Menyinkronkan $COUNT$ tab",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "Hentikan sinkronisasi"
+  },
+  "syncSplitView": {
+    "message": "Sinkronkan tampilan terpisah"
+  },
+  "selectHeading": {
+    "message": "Pilih tab untuk disinkronkan"
+  },
+  "syncSelected": {
+    "message": "Sinkronkan tab yang dipilih"
+  },
+  "noTabs": {
+    "message": "Tidak ada tab yang dapat disinkronkan"
+  },
+  "untitled": {
+    "message": "Tanpa judul"
+  },
+  "windowLabel": {
+    "message": "Jendela $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "Hanya halaman web (http dan https) yang dapat disinkronkan."
+  },
+  "errNoSiteAccess": {
+    "message": "Akses situs dihapus untuk salah satu tab ini. Sinkronkan lagi untuk mengizinkannya."
+  },
+  "errInjectFailed": {
+    "message": "Salah satu halaman ini memblokir ekstensi. Pilih tab lain."
+  },
+  "errGeneric": {
+    "message": "Sinkronisasi tidak dapat dimulai. Coba lagi."
+  },
+  "errAccessDenied": {
+    "message": "Akses situs tidak diizinkan, sehingga sinkronisasi tidak dimulai."
+  },
+  "allowAllSites": {
+    "message": "Izinkan di semua situs"
+  },
+  "shortcutLabel": {
+    "message": "Pintasan: $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "Pintasan keyboard belum diatur"
+  },
+  "changeShortcut": {
+    "message": "Atur pintasan"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tandem Scroll"
+  },
+  "extDescription": {
+    "message": "Sincronizza lo scorrimento di due o più schede, anche in visualizzazione divisa. Agisce solo sulle schede che scegli."
+  },
+  "commandQuickSync": {
+    "message": "Premi in due schede per sincronizzarle. Premi in una scheda sincronizzata per interrompere."
+  },
+  "activeHeading": {
+    "message": "Sincronizzazione attiva"
+  },
+  "activeTabCount": {
+    "message": "$COUNT$ schede in sincronizzazione",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "Interrompi sincronizzazione"
+  },
+  "syncSplitView": {
+    "message": "Sincronizza visualizzazione divisa"
+  },
+  "selectHeading": {
+    "message": "Seleziona le schede da sincronizzare"
+  },
+  "syncSelected": {
+    "message": "Sincronizza schede selezionate"
+  },
+  "noTabs": {
+    "message": "Nessuna scheda sincronizzabile"
+  },
+  "untitled": {
+    "message": "Senza titolo"
+  },
+  "windowLabel": {
+    "message": "Finestra $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "Si possono sincronizzare solo le pagine web (http e https)."
+  },
+  "errNoSiteAccess": {
+    "message": "L'accesso al sito è stato rimosso per una di queste schede. Sincronizza di nuovo per consentirlo."
+  },
+  "errInjectFailed": {
+    "message": "Una di queste pagine blocca le estensioni. Scegli altre schede."
+  },
+  "errGeneric": {
+    "message": "Impossibile avviare la sincronizzazione. Riprova."
+  },
+  "errAccessDenied": {
+    "message": "L'accesso al sito non è stato consentito, quindi la sincronizzazione non è stata avviata."
+  },
+  "allowAllSites": {
+    "message": "Consenti su tutti i siti"
+  },
+  "shortcutLabel": {
+    "message": "Scorciatoia: $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "Nessuna scorciatoia"
+  },
+  "changeShortcut": {
+    "message": "Imposta scorciatoia"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tandem Scroll"
+  },
+  "extDescription": {
+    "message": "Synchronizuj przewijanie w kilku kartach. Porównuj strony obok siebie lub w widoku dzielonym. Działa tylko w wybranych kartach."
+  },
+  "commandQuickSync": {
+    "message": "Naciśnij w dwóch kartach, aby je zsynchronizować. Naciśnij w zsynchronizowanej karcie, aby zatrzymać."
+  },
+  "activeHeading": {
+    "message": "Aktywna synchronizacja"
+  },
+  "activeTabCount": {
+    "message": "Synchronizowane karty: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "Zatrzymaj synchronizację"
+  },
+  "syncSplitView": {
+    "message": "Synchronizuj widok dzielony"
+  },
+  "selectHeading": {
+    "message": "Wybierz karty do synchronizacji"
+  },
+  "syncSelected": {
+    "message": "Synchronizuj wybrane karty"
+  },
+  "noTabs": {
+    "message": "Brak kart do synchronizacji"
+  },
+  "untitled": {
+    "message": "Bez tytułu"
+  },
+  "windowLabel": {
+    "message": "Okno $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "Synchronizować można tylko strony internetowe (http i https)."
+  },
+  "errNoSiteAccess": {
+    "message": "Dostęp do witryny został cofnięty dla jednej z tych kart. Zsynchronizuj ponownie, aby zezwolić na dostęp."
+  },
+  "errInjectFailed": {
+    "message": "Jedna z tych stron blokuje rozszerzenia. Wybierz inne karty."
+  },
+  "errGeneric": {
+    "message": "Nie udało się rozpocząć synchronizacji. Spróbuj ponownie."
+  },
+  "errAccessDenied": {
+    "message": "Nie zezwolono na dostęp do witryny, więc synchronizacja nie została rozpoczęta."
+  },
+  "allowAllSites": {
+    "message": "Zezwalaj we wszystkich witrynach"
+  },
+  "shortcutLabel": {
+    "message": "Skrót: $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "Nie ustawiono skrótu klawiszowego"
+  },
+  "changeShortcut": {
+    "message": "Ustaw skrót"
+  }
+}

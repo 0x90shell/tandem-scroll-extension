@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Tandem Scroll"
+  },
+  "extDescription": {
+    "message": "Sekmelerde kaydırmayı senkronize edin. Yan yana veya bölünmüş görünümde karşılaştırın. Yalnızca seçtiğiniz sekmelerde çalışır."
+  },
+  "commandQuickSync": {
+    "message": "Senkronize etmek için iki sekmede basın. Durdurmak için senkronize edilen bir sekmede basın."
+  },
+  "activeHeading": {
+    "message": "Etkin senkronizasyon"
+  },
+  "activeTabCount": {
+    "message": "$COUNT$ sekme senkronize ediliyor",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "stopSync": {
+    "message": "Senkronizasyonu durdur"
+  },
+  "syncSplitView": {
+    "message": "Bölünmüş görünümü senkronize et"
+  },
+  "selectHeading": {
+    "message": "Senkronize edilecek sekmeleri seçin"
+  },
+  "syncSelected": {
+    "message": "Seçili sekmeleri senkronize et"
+  },
+  "noTabs": {
+    "message": "Senkronize edilebilecek sekme yok"
+  },
+  "untitled": {
+    "message": "Başlıksız"
+  },
+  "windowLabel": {
+    "message": "Pencere $NUM$",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "errNotEligible": {
+    "message": "Yalnızca web sayfaları (http ve https) senkronize edilebilir."
+  },
+  "errNoSiteAccess": {
+    "message": "Bu sekmelerden birinin site erişimi kaldırıldı. İzin vermek için yeniden senkronize edin."
+  },
+  "errInjectFailed": {
+    "message": "Bu sayfalardan biri uzantıları engelliyor. Başka sekmeler seçin."
+  },
+  "errGeneric": {
+    "message": "Senkronizasyon başlatılamadı. Tekrar deneyin."
+  },
+  "errAccessDenied": {
+    "message": "Site erişimine izin verilmedi, bu yüzden senkronizasyon başlatılmadı."
+  },
+  "allowAllSites": {
+    "message": "Tüm sitelerde izin ver"
+  },
+  "shortcutLabel": {
+    "message": "Kısayol: $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "shortcutNotSet": {
+    "message": "Klavye kısayolu ayarlanmadı"
+  },
+  "changeShortcut": {
+    "message": "Kısayolu ayarla"
+  }
+}
