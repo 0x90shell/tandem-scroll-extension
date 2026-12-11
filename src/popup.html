@@ -2,34 +2,51 @@
 <html>
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <title data-i18n="extName"></title>
 <style>
+/* Light by default; dark when the browser or OS asks for it. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --text: #1f2937; --heading: #111827; --hover: #f3f4f6;
+  --muted: #636b78; --faint: #6b7280; --border: #e5e7eb; --option: #4b5563;
+  --active-bg: #dcfce7; --active-border: #86efac; --error: #dc2626; --link: #2563eb;
+  --disabled-bg: #e5e7eb; --disabled-text: #4b5563;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a1a; --text: #e0e0e0; --heading: #ffffff; --hover: #2a2a2a;
+    --muted: #949494; --faint: #8a8a8a; --border: #333333; --option: #bbbbbb;
+    --active-bg: #1e3a1e; --active-border: #2d5a2d; --error: #f87171; --link: #60a5fa;
+    --disabled-bg: #2e2e2e; --disabled-text: #9a9a9a;
+  }
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { width: 320px; font: 13px system-ui, sans-serif; color: #e0e0e0; background: #1a1a1a; padding: 12px; }
-h2 { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #fff; }
+body { width: 320px; font: 13px system-ui, sans-serif; color: var(--text); background: var(--bg); padding: 12px; }
+h2 { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--heading); }
 .section { margin-bottom: 12px; }
 .tab-list { max-height: 240px; overflow-y: auto; }
 .tab-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 4px; cursor: pointer; }
-.tab-item:hover { background: #2a2a2a; }
+.tab-item:hover { background: var(--hover); }
 .tab-item input { flex-shrink: 0; }
 .tab-info { flex: 1; min-width: 0; overflow: hidden; }
 .tab-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
-.tab-url { font-size: 10px; color: #888; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-button { width: 100%; padding: 8px; border: none; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; }
-button:disabled { opacity: 0.4; cursor: default; }
-#btn-sync { background: #2563eb; color: #fff; margin-top: 8px; }
+.tab-url { font-size: 10px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button { width: 100%; padding: 8px; border: none; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; color: #fff; }
+#btn-sync { background: #2563eb; margin-top: 8px; }
 #btn-sync:hover:not(:disabled) { background: #1d4ed8; }
-#btn-stop { background: #dc2626; color: #fff; }
+#btn-stop { background: #dc2626; }
 #btn-stop:hover:not(:disabled) { background: #b91c1c; }
-#btn-split-sync { background: #7c3aed; color: #fff; }
+#btn-split-sync { background: #7c3aed; }
 #btn-split-sync:hover:not(:disabled) { background: #6d28d9; }
-#active-info { background: #1e3a1e; border: 1px solid #2d5a2d; border-radius: 4px; padding: 8px; margin-bottom: 8px; font-size: 12px; }
-#error { color: #f87171; font-size: 12px; margin-bottom: 8px; }
-.option { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #bbb; padding: 8px 0 0; border-top: 1px solid #333; }
+#btn-sync:disabled, #btn-stop:disabled, #btn-split-sync:disabled { background: var(--disabled-bg); color: var(--disabled-text); cursor: default; }
+#active-info { background: var(--active-bg); border: 1px solid var(--active-border); border-radius: 4px; padding: 8px; margin-bottom: 8px; font-size: 12px; }
+#error { color: var(--error); font-size: 12px; margin-bottom: 8px; }
+.option { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--option); padding: 8px 0 0; border-top: 1px solid var(--border); }
 #shortcut-row { justify-content: space-between; }
-#change-shortcut { color: #60a5fa; }
-.none { color: #666; font-size: 12px; padding: 8px; text-align: center; }
-.window-header { font-size: 11px; color: #888; font-weight: 600; padding: 6px 8px 2px; border-top: 1px solid #333; margin-top: 4px; }
+#change-shortcut { color: var(--link); }
+.none { color: var(--faint); font-size: 12px; padding: 8px; text-align: center; }
+.window-header { font-size: 11px; color: var(--muted); font-weight: 600; padding: 6px 8px 2px; border-top: 1px solid var(--border); margin-top: 4px; }
 [hidden] { display: none; }
 </style>
 </head>
