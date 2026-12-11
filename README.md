@@ -12,8 +12,7 @@ titles and addresses of your open tabs.
 ## Requirements
 
 - Chrome 102 or later.
-- Firefox 140 or later, desktop only. Firefox for Android shows one tab at a time
-  and does not support keyboard shortcuts.
+- Firefox 140 or later, desktop only.
 
 ## Sync tabs from the toolbar
 
@@ -22,7 +21,6 @@ titles and addresses of your open tabs.
 3. Click **Sync selected tabs**.
 4. If the browser asks for site access, click **Allow**.
 
-The browser remembers each site that you allow, so it asks only once per site.
 To stop, open the popup and click **Stop sync**.
 
 The badge on the toolbar button shows the state of the current tab:
@@ -31,7 +29,7 @@ The badge on the toolbar button shows the state of the current tab:
 | --- | --- |
 | `ON` | This tab is synced. |
 | `1` | You pressed the shortcut in this tab. Press it in a second tab to sync them. |
-| `×` | Sync failed or stopped for this tab. The badge clears after 3 seconds. |
+| `×` | Sync failed for this tab, or the tab went to a page that cannot sync. The badge clears after 3 seconds. |
 
 ## Sync tabs with a keyboard shortcut
 
@@ -73,22 +71,24 @@ Older Firefox versions have no split view. Tested in Chrome 155 and Firefox 158.
 
 ## Site access
 
-Each sync asks for access to the sites of the selected tabs only. A site is a
-scheme and a host name, for example `https://example.com`. The browser ignores the
-port, and `http` and `https` are separate sites.
+The browser asks for access the first time you sync a site. A site is a scheme
+and a host name, for example `https://example.com`. The port does not count, and
+`http` and `https` are separate sites.
 
-To allow all sites at once, select **Allow on all sites** in the popup. The
-extension then never asks again. Clear the box to remove the access. In Chrome,
-this also removes the sites that you allowed one at a time, so the next sync asks
-again. This is not tested in Firefox.
+To allow all sites at once, select **Allow on all sites** in the popup. Clear the
+box to remove that access. Chrome then also removes the sites that you allowed
+one at a time, so the next sync asks again. Firefox keeps them.
 
 You can also change site access in the browser settings:
 
 - Chrome: open `chrome://extensions`, then **Details** for Tandem Scroll.
 - Firefox: open `about:addons`, then the **Permissions** tab of Tandem Scroll.
 
-If you remove access to a site while a sync runs, the tabs of that site stop
-syncing.
+## Language and theme
+
+The popup uses the language of the browser, in 18 languages, and follows its
+light or dark setting. To change the language, change the language of the
+browser.
 
 ## Pin the button to the toolbar
 
@@ -108,9 +108,10 @@ syncing.
 - Only `http` and `https` pages can sync. Browser pages and local files do not show
   in the list. Browser store pages show in the list, but the browser blocks
   extensions there, so sync fails.
-- If a synced tab goes to a site that you did not allow, that tab stops syncing.
-- A tab synced with the shortcut stops syncing when it goes to a different site,
-  unless you allowed that site.
+- A tab stops syncing when it loses site access: you remove access to its site,
+  or it goes to a site that you did not allow.
+- On very heavy pages, such as large files on GitHub, the other tabs can follow a
+  few frames late.
 
 ## Permissions
 
@@ -134,8 +135,7 @@ You need `bash`, GNU coreutils and findutils, `jq` and `zip`.
 ```
 
 The script deletes `dist/`, then writes `dist/chrome/`, `dist/firefox/` and a zip
-file for each browser. The zip files are reproducible. The same source, commit and
-tool versions give the same bytes. The file times come from the last commit.
+file for each browser. The same commit and tool versions give the same zip files.
 
 To load the build without the store:
 

@@ -36,7 +36,7 @@ How to start:
   both sites, one shortcut press syncs the split view. Needs Chrome, or a Firefox
   version with split view.
 
-Built for privacy:
+Privacy:
 
 - No site access at install. The extension asks for access only to the sites of
   the tabs that you select, and you can allow all sites in one step if you prefer.
@@ -62,7 +62,7 @@ Limits:
 | Language | English. The summary also shows in the 17 other locales from `_locales`. |
 | Store icon | `src/icons/icon128.png` (128x128). The store asks for 96x96 artwork with 16 px transparent padding. |
 | Screenshots | `store/screenshots/chrome-1-select-tabs.png`, `chrome-2-split-view-synced.png`, `chrome-3-site-access-prompt.png` (1280x800). |
-| Small promo tile | `store/promo-tile-440x280.png`. Optional, but listings without one rank lower. |
+| Small promo tile | `store/promo-tile-440x280.png`. Optional. |
 | Homepage URL | The public repository URL. |
 | Support URL | The repository issues URL. |
 
@@ -78,7 +78,7 @@ tabs that the user selects, so that scrolling one tab scrolls the others.
 | Permission | Justification |
 | --- | --- |
 | `tabs` | The popup lists the user's open tabs by title and address, so that the user can select which tabs to sync. The extension also reads the address of a synced tab to check that it is a web page before it adds the scroll script. Tab data stays in the browser and is not stored or sent. |
-| `scripting` | The extension adds a small content script to each tab that the user syncs. The script reads the scroll position and page height and applies the scroll position from the other synced tabs. It is added only to tabs that the user selects, never to all pages. |
+| `scripting` | The extension adds a small content script to each tab that the user syncs. The script reads the scroll position and page height, notes when the user presses a key, clicks or touches the page (not which key), and applies the scroll position from the other synced tabs. It is added only to tabs that the user selects, never to all pages. |
 | `activeTab` | The keyboard shortcut syncs tabs without site access. Each press gives the extension temporary access to the tab where the user presses it. The extension then adds the scroll script to that tab. |
 | `storage` | The extension keeps the IDs of the synced tabs in `chrome.storage.session`, so the sync continues when Chrome stops the idle service worker. The data is in memory only and is deleted when the browser closes. |
 | Host permissions (optional `http://*/*`, `https://*/*`) | Optional, not granted at install. When the user syncs tabs, the extension asks for access to the sites of those tabs only, so that it can add the scroll script. The user can also choose "Allow on all sites" in the popup to grant all sites at once. |

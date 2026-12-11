@@ -204,8 +204,8 @@ function showAllSitesState() {
   });
 }
 
-// Unchecking revokes all site access. Chrome also drops sites granted one by one,
-// so the next sync asks again.
+// Unchecking removes access to all sites. Chrome also drops sites granted one by
+// one, so the next sync asks again; Firefox keeps them.
 function setAllSites() {
   // A queued start from an earlier, failed sync must not start on this grant.
   clearQueuedStart();

@@ -11,12 +11,14 @@ and it makes no network requests. It has no analytics, no tracking and no ads.
 | --- | --- | --- |
 | Titles and addresses of your open tabs, in all windows | When you open the popup | Shows them in the popup list so that you can select tabs. The popup does not save them. |
 | Addresses of the tabs that you sync | When you start a sync, press the shortcut, or a synced tab loads a new page | Checks that the page is a web page and that the extension has access to its site. |
-| Scroll position and page height | Only in the tabs that you sync | Calculates the relative scroll position and sends it to the other synced tabs. |
+| Scroll position and page height, and the time of your last key press, click or touch | Only in the tabs that you sync | Calculates the relative scroll position and sends it to the other synced tabs. The time tells your scrolls apart from scrolls that the page makes. |
 | Tab ID numbers | While a sync runs or starts | Keeps track of which tabs to sync. |
 
 To read the scroll position, the extension adds a small script to each tab that
-you sync. This script reads only the scroll position and the page height. The
-extension does not read the text, forms, cookies or other content of the pages
+you sync. This script reads the scroll position and page height. It also notes
+when you press a key, click or touch the page, so it can tell your scrolls from
+scrolls that the page makes. It does not read which key you press. The extension
+does not read the text, forms, cookies or other content of the pages
 that you visit. The extension contains all of its code. It loads no code from the
 internet.
 
