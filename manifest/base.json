@@ -8,7 +8,6 @@
   "permissions": ["tabs", "scripting", "storage", "activeTab"],
   "optional_host_permissions": ["http://*/*", "https://*/*"],
   "action": {
-    "default_title": "__MSG_extShortName__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

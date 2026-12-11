@@ -61,15 +61,15 @@ Rules for the key combination:
 
 ## Split view
 
-If the current tab is in a Chrome split view, the popup selects the tabs of that
+Chrome and Firefox can show two tabs side by side in one window, as a split
+view. If the current tab is in a split view, the popup selects the tabs of that
 split view for you. It also shows a **Sync split view** button.
 
-In a Chrome split view, one shortcut press syncs all the tabs in the split view,
-if you already allowed the sites of the other tabs. If you did not, press the
-shortcut again in the other tab.
+In a split view, one shortcut press syncs all the tabs in the split view, if you
+already allowed the sites of the other tabs. If you did not, press the shortcut
+again in the other tab.
 
-In Firefox, the popup may not select the tabs of a split view for you. Select
-them in the list, or press the shortcut in each tab.
+Older Firefox versions have no split view. Tested in Chrome 155 and Firefox 158.
 
 ## Site access
 

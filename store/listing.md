@@ -4,7 +4,7 @@ Text to paste into the Chrome Web Store and addons.mozilla.org (AMO) dashboards.
 Keep this file in step with `src/_locales/en/messages.json` and `PRIVACY.md`.
 
 Internal note, do not paste: the Chrome spam rule flags a keyword used 5 or more
-times. Over the name, summary and description together, the counts are "sync" 4,
+times. Over the name, summary and description together, the counts are "sync" 3,
 "scroll" 4, "split view" 4, "side by side" 2 and "compare" 2. Keep each under 5
 when you edit. "Tab" is the subject of the extension and is not counted.
 
@@ -12,11 +12,9 @@ when you edit. "Tab" is the subject of the extension and is not counted.
 
 ### Name
 
-Tandem Scroll: Sync Tabs and Split View
+Tandem Scroll
 
-The name comes from `extName` in `_locales`. Each store shows the translated name
-in the other 8 locales. Keep every translation at 45 characters or fewer: AMO
-allows 50, and its linter checks 45.
+The name is the same in every locale. The search keywords are in the summary.
 
 ### Summary
 
@@ -34,8 +32,9 @@ How to start:
 
 - Click the toolbar button, select two or more tabs and click "Sync selected tabs".
 - Or set a keyboard shortcut. Press it in one tab, then in another tab.
-- In a Chrome split view, the popup selects both tabs for you. If you already
-  allowed both sites, one shortcut press syncs the split view.
+- In a split view, the popup selects both tabs for you. If you already allowed
+  both sites, one shortcut press syncs the split view. Needs Chrome, or a Firefox
+  version with split view.
 
 Built for privacy:
 

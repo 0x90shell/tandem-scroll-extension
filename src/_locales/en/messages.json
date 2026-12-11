@@ -1,11 +1,7 @@
 {
   "extName": {
-    "message": "Tandem Scroll: Sync Tabs and Split View",
-    "description": "Extension name. Keep \"Tandem Scroll\" in English; translate the rest. 45 characters or fewer."
-  },
-  "extShortName": {
     "message": "Tandem Scroll",
-    "description": "Brand name for the toolbar button and popup title. Keep it in English."
+    "description": "Extension name. Brand name: keep it in English in every locale."
   },
   "extDescription": {
     "message": "Sync scrolling across two or more tabs. Compare pages side by side or in split view. Runs only in the tabs you choose.",
@@ -35,7 +31,7 @@
   },
   "syncSplitView": {
     "message": "Sync split view",
-    "description": "Button that syncs the tabs in Chrome's split view."
+    "description": "Button that syncs the tabs in the browser's split view."
   },
   "selectHeading": {
     "message": "Select tabs to sync",

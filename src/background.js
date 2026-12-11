@@ -196,8 +196,8 @@ function setPendingQuickSync(tabId) {
   }
 }
 
-// Press the shortcut in tab A, then in tab B, to sync them. In a Chrome split
-// view, one press syncs every tab in it if the others' sites are already allowed.
+// Press the shortcut in tab A, then in tab B, to sync them. In a split view,
+// one press syncs every tab in it if the others' sites are already allowed.
 // Pressing it in a synced tab stops the session; pressing it twice in A cancels.
 async function quickSync(tab) {
   if (!tab) return;
