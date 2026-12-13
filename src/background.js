@@ -88,9 +88,9 @@ function failureReason(tabs) {
 }
 
 // Runs fn after the tab's earlier queued work, so a navigation check never pings
-// while an inject into the same tab is still loading. Each call waits at most
-// 5 s for the work before it (a page stuck in alert()), then runs anyway. fn
-// that queues work for its own tab and waits for it stalls those 5 s.
+// a tab while content.js is still loading in it. A call waits at most 5 s for
+// earlier work, since a page can hang on a dialog. fn must not wait on its own
+// tab's queue.
 const tabQueues = new Map();
 function queueForTab(tabId, fn) {
   let timer;
@@ -104,14 +104,14 @@ function queueForTab(tabId, fn) {
   return run;
 }
 
-// inject, queued behind the tab's other work.
+// inject, but after the tab's other queued work.
 function inject(tabId) {
   return queueForTab(tabId, function () { return injectNow(tabId); });
 }
 
 // Resolves true if content.js is running in a tab that is still in the session;
-// false if injection failed or the tab left the session meanwhile. The script
-// replaces any earlier copy, so injecting twice is safe.
+// false if injection failed or the tab left the session meanwhile. A new copy
+// replaces the old one, which loses any scroll the old one was about to send.
 function injectNow(tabId) {
   return chrome.scripting.executeScript({ target: { tabId: tabId }, files: ["content.js"] })
     .then(function () {
@@ -287,19 +287,17 @@ chrome.tabs.onReplaced.addListener(function (addedTabId, removedTabId) {
   });
 });
 
-// Resolves true if a live content script answers in the tab's top frame. No
-// timeout: a fallback inject would replace a live copy and drop its pending
-// scroll, which is what this check prevents.
+// Resolves true if a content script answers in the tab's top frame. No timeout:
+// giving up early would inject over a live copy, which this check prevents.
 function isAlive(tabId) {
   return chrome.tabs.sendMessage(tabId, { type: "ping" }, { frameId: 0 })
     .then(function (r) { return r === true; }, function () { return false; });
 }
 
-// A navigation to a new document unloads the content script; inject it again.
-// A hash change or pushState keeps the document and fires "complete" too; a new
-// copy there would dispose the old one and drop a scroll it was about to send.
-// The check is queued at once, before any await, so two close "complete" events
-// (a load, then an early hash change) cannot both ping and both inject.
+// A new document has no content script; inject it again. A hash change or
+// pushState also fires "complete" but keeps the document, and a second copy
+// would drop the scroll the first was about to send. The check is queued before
+// any await, so two close "complete" events cannot both inject.
 chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
   if (changeInfo.status !== "complete") return;
   queueForTab(tabId, async function () {

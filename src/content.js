@@ -14,8 +14,8 @@
   let appliedTop = null; // where that put the page, until its scroll event
   let inputAt = -Infinity; // last user input in this tab
   let held = false; // pointer or touch down, as in a scrollbar drag
-  // Last page height change, from a ResizeObserver so that onScroll never forces
-  // a layout. Compared with heights read at start, because a background tab's
+  // Time of the last page height change, from a ResizeObserver so onScroll never
+  // forces a layout. Heights are read at start, because in a background tab the
   // first callback can come late.
   let resizedAt = -Infinity;
   let missed = false; // a scroll came while a decision was pending
@@ -27,10 +27,9 @@
       heights.set(entry.target, h);
     });
   });
-  // Body children added later, for pages where html and body do not grow. It
-  // also watches html and the document, for a router that replaces body
-  // (Turbo Drive, for example).
-  // The html and body being watched.
+  // Watches body for added children, for pages where html and body do not grow.
+  // Also watches html and the document, for sites that replace body. root and
+  // body hold the html and body now watched.
   let root = null;
   let body = null;
   const added = new MutationObserver(function (records) {
@@ -52,9 +51,9 @@
     });
   });
 
-  // With html and body at height 100%, only their children change size. At
-  // start the heights are read now. On a body swap the first observer callback
-  // fills them in and counts as a size change, which avoids a forced layout.
+  // With html and body at height 100%, only their children change size. After a
+  // body swap the heights are not read, because that forces a layout. The first
+  // observer callback counts as a size change anyway.
   function watch(readHeights) {
     observer.disconnect();
     added.disconnect();
@@ -106,7 +105,7 @@
     if (held && now - inputAt > 10000) held = false;
     const following = inputAt < appliedAt;
     // First scroll event after our scrollTo. In a background tab it can include
-    // a later layout shift, so the position may not match.
+    // a later layout shift, so the position may differ.
     const ownScroll = appliedTop !== null && (following || Math.abs(window.scrollY - appliedTop) <= 1);
     appliedTop = null;
     if (ownScroll) return;
