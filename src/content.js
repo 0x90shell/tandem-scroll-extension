@@ -19,7 +19,7 @@
   // first callback can come late.
   let resizedAt = -Infinity;
   let missed = false; // a scroll came while a decision was pending
-  const heights = new Map();
+  const heights = new WeakMap();
   const observer = new ResizeObserver(function (entries) {
     entries.forEach(function (entry) {
       const h = entry.target.getBoundingClientRect().height;
@@ -27,15 +27,48 @@
       heights.set(entry.target, h);
     });
   });
-  // Body children added later, for pages where html and body do not grow.
+  // Body children added later, for pages where html and body do not grow. It
+  // also watches html and the document, for a router that replaces body
+  // (Turbo Drive, for example).
+  // The html and body being watched.
+  let root = null;
+  let body = null;
   const added = new MutationObserver(function (records) {
-    resizedAt = performance.now();
+    if (document.documentElement !== root || document.body !== body) {
+      resizedAt = performance.now();
+      watch(false);
+      return;
+    }
     records.forEach(function (record) {
+      if (record.target !== body) return;
+      resizedAt = performance.now();
       record.addedNodes.forEach(function (node) {
         if (node.nodeType === 1) observer.observe(node);
       });
+      // A removed node would report its collapse to 0 as a size change.
+      record.removedNodes.forEach(function (node) {
+        if (node.nodeType === 1) observer.unobserve(node);
+      });
     });
   });
+
+  // With html and body at height 100%, only their children change size. At
+  // start the heights are read now. On a body swap the first observer callback
+  // fills them in and counts as a size change, which avoids a forced layout.
+  function watch(readHeights) {
+    observer.disconnect();
+    added.disconnect();
+    root = document.documentElement;
+    body = document.body;
+    [root, body].concat(body ? Array.from(body.children) : []).forEach(function (el) {
+      if (!el) return;
+      if (readHeights) heights.set(el, el.getBoundingClientRect().height);
+      observer.observe(el);
+    });
+    added.observe(document, { childList: true });
+    if (root) added.observe(root, { childList: true });
+    if (body) added.observe(body, { childList: true });
+  }
 
   function maxScroll() {
     const el = document.scrollingElement || document.documentElement;
@@ -148,14 +181,7 @@
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  // With html and body at height 100%, only their children change size.
-  [document.documentElement, document.body].concat(document.body ? Array.from(document.body.children) : [])
-    .forEach(function (el) {
-      if (!el) return;
-      heights.set(el, el.getBoundingClientRect().height);
-      observer.observe(el);
-    });
-  if (document.body) added.observe(document.body, { childList: true });
+  watch(true);
   INPUT.forEach(function (type) {
     window.addEventListener(type, onInput, { capture: true, passive: true });
   });
