@@ -87,10 +87,32 @@ function failureReason(tabs) {
     .catch(function () { return "inject-failed"; });
 }
 
+// Runs fn after the tab's earlier queued work, so a navigation check never pings
+// while an inject into the same tab is still loading. Each call waits at most
+// 5 s for the work before it (a page stuck in alert()), then runs anyway. fn
+// that queues work for its own tab and waits for it stalls those 5 s.
+const tabQueues = new Map();
+function queueForTab(tabId, fn) {
+  let timer;
+  const limit = new Promise(function (r) { timer = setTimeout(r, 5000); });
+  const run = Promise.race([tabQueues.get(tabId), limit])
+    .then(function () { clearTimeout(timer); return ready; })
+    .then(fn);
+  const tail = run.catch(noop);
+  tabQueues.set(tabId, tail);
+  tail.then(function () { if (tabQueues.get(tabId) === tail) tabQueues.delete(tabId); });
+  return run;
+}
+
+// inject, queued behind the tab's other work.
+function inject(tabId) {
+  return queueForTab(tabId, function () { return injectNow(tabId); });
+}
+
 // Resolves true if content.js is running in a tab that is still in the session;
 // false if injection failed or the tab left the session meanwhile. The script
 // replaces any earlier copy, so injecting twice is safe.
-function inject(tabId) {
+function injectNow(tabId) {
   return chrome.scripting.executeScript({ target: { tabId: tabId }, files: ["content.js"] })
     .then(function () {
       // The session may have changed while the script was loading.
@@ -276,9 +298,11 @@ function isAlive(tabId) {
 // A navigation to a new document unloads the content script; inject it again.
 // A hash change or pushState keeps the document and fires "complete" too; a new
 // copy there would dispose the old one and drop a scroll it was about to send.
+// The check is queued at once, before any await, so two close "complete" events
+// (a load, then an early hash change) cannot both ping and both inject.
 chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
   if (changeInfo.status !== "complete") return;
-  ready.then(async function () {
+  queueForTab(tabId, async function () {
     if (!inSession(tabId)) return;
     if (isEligible(tab.url)) {
       // Same document, or a back-forward cache restore (which clears the
@@ -287,11 +311,11 @@ chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
         resetBadge(tabId);
         return;
       }
-      if (await inject(tabId)) return;
+      if (await injectNow(tabId)) return;
     }
     await removeFromSession(tabId);
     flashError(tabId);
-  });
+  }).catch(noop);
 });
 
 // The popup queues its start request before asking for site access, because
