@@ -82,5 +82,20 @@
   },
   "locale": {
     "message": "pt-BR"
+  },
+  "tabsPrompt": {
+    "message": "Permita que a extensão liste suas guias abertas para você escolher quais sincronizar."
+  },
+  "tabsAllow": {
+    "message": "Mostrar minhas guias"
+  },
+  "tabsLater": {
+    "message": "Agora não"
+  },
+  "showAllTabs": {
+    "message": "Mostrar todas as guias"
+  },
+  "tabsHint": {
+    "message": "Só aparecem esta guia e as de sites permitidos."
   }
 }

@@ -82,5 +82,20 @@
   },
   "locale": {
     "message": "nl"
+  },
+  "tabsPrompt": {
+    "message": "Sta de extensie toe je open tabbladen te tonen, zodat je kunt kiezen welke je synchroniseert."
+  },
+  "tabsAllow": {
+    "message": "Mijn tabbladen tonen"
+  },
+  "tabsLater": {
+    "message": "Niet nu"
+  },
+  "showAllTabs": {
+    "message": "Alle open tabbladen tonen"
+  },
+  "tabsHint": {
+    "message": "Alleen dit tabblad en tabbladen op toegestane sites."
   }
 }

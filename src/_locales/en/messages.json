@@ -104,5 +104,25 @@
   "locale": {
     "message": "en",
     "description": "Language tag of this translation, set on the popup page. Do not translate."
+  },
+  "tabsPrompt": {
+    "message": "Allow the extension to list your open tabs, so you can pick which ones to sync.",
+    "description": "Card shown the first time the popup opens without permission to read the tab list. Explains why to allow it."
+  },
+  "tabsAllow": {
+    "message": "Show my tabs",
+    "description": "Button on that card. Opens the browser's permission prompt."
+  },
+  "tabsLater": {
+    "message": "Not now",
+    "description": "Button on that card. Hides the card for good."
+  },
+  "showAllTabs": {
+    "message": "Show all open tabs",
+    "description": "Checkbox that allows or removes the extension's permission to list every open tab."
+  },
+  "tabsHint": {
+    "message": "Only this tab and tabs on allowed sites are listed.",
+    "description": "Shown under the tab list when the extension may not read the full tab list."
   }
 }

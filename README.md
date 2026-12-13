@@ -4,10 +4,11 @@ Tandem Scroll scrolls two or more browser tabs together. When you scroll one
 synced tab, the other synced tabs move to the same relative position. It works in
 Chrome and Firefox.
 
-The extension asks for no site access when you install it. It asks only for the
-sites of the tabs that you sync, and it runs only in those tabs. Chrome still shows
-a "Read your browsing history" warning at install, because the popup lists the
-titles and addresses of your open tabs.
+The extension asks for no site access when you install it, and the browser shows
+no permission warning. It asks only for the sites of the tabs that you sync, and it
+runs only in those tabs. To list all your open tabs in the popup, it asks once for
+permission to read them. Until you allow that, the popup lists only the current tab
+and tabs on sites that you allowed.
 
 ## Requirements
 
@@ -17,6 +18,8 @@ titles and addresses of your open tabs.
 ## Sync tabs from the toolbar
 
 1. Click the Tandem Scroll button on the toolbar.
+   The first time, click **Show my tabs** and then **Allow**, so that the popup can
+   list your open tabs. You can turn this on or off later with **Show all open tabs**.
 2. Select two or more tabs in the list.
 3. Click **Sync selected tabs**.
 4. If the browser asks for site access, click **Allow**.
@@ -118,10 +121,10 @@ English.
 
 | Permission | Why the extension needs it |
 | --- | --- |
-| `tabs` | To show the titles and addresses of your open tabs in the popup list. |
+| Optional `tabs` | Asked for when you click **Show my tabs** or tick **Show all open tabs**. Shows the titles and addresses of your open tabs in the popup list. |
 | `scripting` | To add the scroll script to the tabs that you sync. |
 | `activeTab` | To sync with the keyboard shortcut without site access. |
-| `storage` | To keep the current sync in memory while the browser is open. |
+| `storage` | To keep the current sync in memory while the browser is open, and to remember that you closed the **Show my tabs** card. |
 | Optional site access (`http://*/*`, `https://*/*`) | Asked for each site when you sync it. |
 
 The extension collects no data and makes no network requests. See

@@ -1,6 +1,6 @@
 # Privacy policy for Tandem Scroll
 
-Effective date: 10 December 2026
+Effective date: 12 December 2026
 
 Tandem Scroll collects no personal data. It sends no data out of your browser,
 and it makes no network requests. It has no analytics, no tracking and no ads.
@@ -9,7 +9,7 @@ and it makes no network requests. It has no analytics, no tracking and no ads.
 
 | Data | When | What the extension does with it |
 | --- | --- | --- |
-| Titles and addresses of your open tabs, in all windows | When you open the popup | Shows them in the popup list so that you can select tabs. The popup does not save them. |
+| Titles and addresses of your open tabs, in all windows | When you open the popup, if you allowed it with **Show my tabs** or **Show all open tabs**. If you did not, only the current tab and tabs on sites that you allowed. | Shows them in the popup list so that you can select tabs. The popup does not save them. |
 | Addresses of the tabs that you sync | When you start a sync, press the shortcut, or a synced tab loads a new page | Checks that the page is a web page and that the extension has access to its site. |
 | Scroll position and page height, and the time of your last key press, click or touch | Only in the tabs that you sync | Calculates the relative scroll position and sends it to the other synced tabs. The time tells your scrolls apart from scrolls that the page makes. |
 | Tab ID numbers | While a sync runs or starts | Keeps track of which tabs to sync. |
@@ -33,9 +33,15 @@ The extension keeps these items in the browser's session storage:
   ignores it after 60 seconds.
 
 Session storage is in memory only. The browser deletes it when you close the
-browser, or when the extension is reloaded or updated. The extension itself writes
-nothing to disk. The browser saves the site access that you allow, as it does for
-all extensions.
+browser, or when the extension is reloaded or updated.
+
+The extension keeps one setting in the browser's local storage, which is saved on
+disk: `tabsPromptDismissed`, which records that you clicked **Not now** or turned
+off **Show all open tabs**. It holds no tab or site data. The browser deletes it
+when you remove the extension.
+
+The extension writes nothing else to disk. The browser saves the permissions that
+you allow, as it does for all extensions.
 
 ## Data the extension shares
 

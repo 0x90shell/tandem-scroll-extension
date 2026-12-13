@@ -129,9 +129,10 @@ async function createSession(ids, siteTabIds) {
   const tabs = await Promise.all(ids.map(function (id) {
     return chrome.tabs.get(id).catch(function () { return null; });
   }));
-  if (tabs.some(function (tab) { return !tab || !isEligible(tab.url); })) {
-    return { ok: false, reason: "not-eligible" };
-  }
+  if (tabs.some(function (tab) { return !tab; })) return { ok: false, reason: "not-eligible" };
+  // Without "tabs", the browser hides the url of a tab the extension cannot access.
+  if (tabs.some(function (tab) { return tab.url === undefined; })) return { ok: false, reason: "no-site-access" };
+  if (tabs.some(function (tab) { return !isEligible(tab.url); })) return { ok: false, reason: "not-eligible" };
 
   // Also track shortcut tabs whose site is granted, so revoking it drops them.
   const granted = await Promise.all(tabs.map(function (tab) {
@@ -335,7 +336,9 @@ async function hasSiteAccess(tabIds) {
   });
 }
 
-chrome.permissions.onAdded.addListener(function () {
+chrome.permissions.onAdded.addListener(function (added) {
+  // A grant of "tabs" alone gives no site access.
+  if (!added.origins || added.origins.length === 0) return;
   ready.then(async function () {
     const queued = (await chrome.storage.session.get(QUEUE_KEY))[QUEUE_KEY];
     if (!queued) return;

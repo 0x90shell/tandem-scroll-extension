@@ -82,5 +82,20 @@
   },
   "locale": {
     "message": "ja"
+  },
+  "tabsPrompt": {
+    "message": "開いているタブの一覧表示を許可すると、同期するタブを選べます。"
+  },
+  "tabsAllow": {
+    "message": "タブを表示"
+  },
+  "tabsLater": {
+    "message": "後で"
+  },
+  "showAllTabs": {
+    "message": "開いているタブをすべて表示"
+  },
+  "tabsHint": {
+    "message": "このタブと許可したサイトのタブのみ表示"
   }
 }

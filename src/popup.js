@@ -7,9 +7,17 @@ const ERROR_MESSAGES = {
   "access-denied": "errAccessDenied"
 };
 
+const PROMPT_KEY = "tabsPromptDismissed";
+
 let splitTabIds = [];
 // Tab id -> url, so the click handler can build site patterns without awaiting.
 const tabUrls = new Map();
+// Without "tabs" or access to all sites, the browser hides the url of tabs on
+// other sites, so the list shows only this tab and tabs on allowed sites.
+let canListAll = false;
+let listedAll = false; // canListAll when the list was last drawn
+let promptDismissed = false;
+let starting = false; // a sync start is waiting for its prompt or reply
 
 function i18n(key, substitutions) {
   return chrome.i18n.getMessage(key, substitutions);
@@ -27,11 +35,21 @@ document.addEventListener("DOMContentLoaded", function () {
     el.textContent = i18n(el.dataset.i18n);
   });
   $("btn-sync").addEventListener("click", function () { startSync(selectedIds(), this); });
-  $("btn-split-sync").addEventListener("click", function () { startSync(splitTabIds, this); });
+  $("btn-split-sync").addEventListener("click", function () {
+    // A partner whose url is hidden needs "tabs" first; the user then clicks again.
+    if (!canListAll && splitTabIds.some(function (id) { return !tabUrls.has(id); })) requestTabs();
+    else startSync(splitTabIds, this);
+  });
   $("btn-stop").addEventListener("click", stopSync);
   $("allow-all").addEventListener("change", setAllSites);
+  $("show-tabs").addEventListener("change", setShowTabs);
+  $("btn-tabs-allow").addEventListener("click", requestTabs);
+  $("btn-tabs-later").addEventListener("click", dismissTabsPrompt);
   $("change-shortcut").addEventListener("click", openShortcutSettings);
-  showAllSitesState();
+  // A grant or removal from this popup or the browser's settings.
+  chrome.permissions.onAdded.addListener(readPermissions);
+  chrome.permissions.onRemoved.addListener(readPermissions);
+  const permissionsRead = readPermissions();
   showShortcut();
   // The session can change while the popup is open (shortcut, revoked access,
   // closed tab, a grant that starts a queued sync).
@@ -44,12 +62,24 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   // Keep URLs current while the popup is open; the click handler cannot await a query.
   chrome.tabs.onUpdated.addListener(function (tabId, changeInfo) {
-    if (changeInfo.url && tabUrls.has(tabId)) tabUrls.set(tabId, changeInfo.url);
+    if (!tabUrls.has(tabId)) return;
+    if (changeInfo.url) {
+      tabUrls.set(tabId, changeInfo.url);
+    } else if (changeInfo.status === "complete") {
+      // Without "tabs", a move to a site without access comes with no url.
+      chrome.tabs.get(tabId).then(function (tab) {
+        if (isEligible(tab.url)) tabUrls.set(tabId, tab.url);
+        else dropTab(tabId);
+      }, function () { dropTab(tabId); });
+    }
   });
 
-  chrome.runtime.sendMessage({ type: "get-session" }, function (resp) {
-    if (resp && resp.session) showActive(resp.session.tabIds);
-    else showSetup();
+  // After the permissions are read, so the card does not flash.
+  permissionsRead.then(function () {
+    chrome.runtime.sendMessage({ type: "get-session" }, function (resp) {
+      if (resp && resp.session) showActive(resp.session.tabIds);
+      else showSetup();
+    });
   });
 });
 
@@ -65,24 +95,36 @@ function showActive(tabIds) {
   $("split-section").hidden = true;
   $("active-section").hidden = false;
   $("active-info").textContent = i18n("activeTabCount", [String(tabIds.length)]);
+  showTabsPrompt();
 }
 
-async function showSetup() {
+// keepIds: tabs to tick again after a redraw.
+async function showSetup(keepIds) {
   $("active-section").hidden = true;
   $("setup-section").hidden = false;
   $("btn-split-sync").disabled = false;
+  showTabsPrompt();
 
-  const tabs = (await chrome.tabs.query({})).filter(function (tab) { return isEligible(tab.url); });
+  const allTabs = await chrome.tabs.query({});
+  const tabs = allTabs.filter(function (tab) { return isEligible(tab.url); });
   tabUrls.clear();
   tabs.forEach(function (tab) { tabUrls.set(tab.id, tab.url); });
+  listedAll = canListAll;
   renderTabs(tabs);
+  if (keepIds) {
+    document.querySelectorAll("#tab-list input").forEach(function (cb) {
+      if (keepIds.includes(Number(cb.value))) cb.checked = true;
+    });
+  }
 
   // Offer the split view that the current tab is part of, if any.
   // Older browsers have no splitViewId; -1 means the tab is not in a split view.
   const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
   const splitViewId = active && typeof active.splitViewId === "number" ? active.splitViewId : -1;
-  splitTabIds = splitViewId === -1 ? [] : tabs
-    .filter(function (tab) { return tab.splitViewId === splitViewId; })
+  // splitViewId is not hidden. A partner with a hidden url may be a web page,
+  // unless the list is complete, which shows every web page's url.
+  splitTabIds = splitViewId === -1 ? [] : allTabs
+    .filter(function (tab) { return tab.splitViewId === splitViewId && (tab.url === undefined ? !canListAll : isEligible(tab.url)); })
     .map(function (tab) { return tab.id; });
   $("split-section").hidden = splitTabIds.length < 2;
 
@@ -166,33 +208,29 @@ function startSync(tabIds, btn) {
   if (tabIds.length < 2) return;
   btn.disabled = true;
   $("error").hidden = true;
-  const urls = tabIds.map(function (id) { return tabUrls.get(id); });
-  if (!urls.every(isEligible)) {
-    showError("not-eligible");
+  const fail = function (reason) {
+    starting = false;
+    showError(reason);
     btn.disabled = false;
-    return;
-  }
+  };
+  const urls = tabIds.map(function (id) { return tabUrls.get(id); });
+  if (!urls.every(isEligible)) return fail("not-eligible");
+  starting = true;
   const origins = [...new Set(urls.map(sitePattern))];
   chrome.runtime.sendMessage({ type: "queue-start", tabIds: tabIds }).catch(noop);
   chrome.permissions.request({ origins: origins }).then(function (granted) {
     if (!granted) {
       clearQueuedStart();
-      showError("access-denied");
-      btn.disabled = false;
-      return;
+      return fail("access-denied");
     }
     chrome.runtime.sendMessage({ type: "start-sync", tabIds: tabIds }, function (resp) {
-      if (resp && resp.ok) {
-        showActive(resp.tabIds);
-      } else {
-        showError(resp && resp.reason);
-        btn.disabled = false;
-      }
+      if (!resp || !resp.ok) return fail(resp && resp.reason);
+      starting = false;
+      showActive(resp.tabIds);
     });
   }, function () {
     clearQueuedStart();
-    showError();
-    btn.disabled = false;
+    fail();
   });
 }
 
@@ -200,10 +238,53 @@ function clearQueuedStart() {
   chrome.runtime.sendMessage({ type: "queue-start", tabIds: null }).catch(noop);
 }
 
-function showAllSitesState() {
-  chrome.permissions.contains({ origins: ALL_SITES }).then(function (granted) {
-    $("allow-all").checked = granted;
-  });
+function readPermissions() {
+  return Promise.all([
+    chrome.permissions.contains({ permissions: ["tabs"] }),
+    chrome.permissions.contains({ origins: ALL_SITES }),
+    chrome.storage.local.get(PROMPT_KEY),
+  ]).then(function ([tabs, allSites, stored]) {
+    $("show-tabs").checked = tabs;
+    $("allow-all").checked = allSites;
+    canListAll = tabs || allSites;
+    promptDismissed = !!stored[PROMPT_KEY];
+    showTabsPrompt();
+    // The list gained or lost tabs: draw it again, keeping the ticks.
+    if (canListAll !== listedAll && !$("setup-section").hidden && !starting) showSetup(selectedIds());
+  }).catch(noop);
+}
+
+// A listed tab moved to a site the popup cannot see.
+function dropTab(tabId) {
+  tabUrls.delete(tabId);
+  if (!$("setup-section").hidden && !starting) showSetup(selectedIds());
+}
+
+// While the list is partial: the card until the user dismisses it, then the hint.
+function showTabsPrompt() {
+  const partial = !$("setup-section").hidden && !canListAll;
+  $("tabs-card").hidden = !partial || promptDismissed;
+  $("tabs-hint").hidden = !partial || !promptDismissed;
+}
+
+// Like startSync, the request runs first in the click handler.
+function requestTabs() {
+  chrome.permissions.request({ permissions: ["tabs"] }).catch(noop).then(readPermissions);
+}
+
+function setShowTabs() {
+  // Turned off on purpose: do not show the card again.
+  if (!this.checked) dismissTabsPrompt();
+  const change = this.checked
+    ? chrome.permissions.request({ permissions: ["tabs"] })
+    : chrome.permissions.remove({ permissions: ["tabs"] });
+  change.catch(noop).then(readPermissions);
+}
+
+function dismissTabsPrompt() {
+  promptDismissed = true;
+  chrome.storage.local.set({ [PROMPT_KEY]: true }).catch(noop);
+  showTabsPrompt();
 }
 
 // Unchecking removes access to all sites. Chrome also drops sites granted one by
@@ -214,7 +295,7 @@ function setAllSites() {
   const change = this.checked
     ? chrome.permissions.request({ origins: ALL_SITES })
     : chrome.permissions.remove({ origins: ALL_SITES });
-  change.catch(noop).then(showAllSitesState);
+  change.catch(noop).then(readPermissions);
 }
 
 function showShortcut() {

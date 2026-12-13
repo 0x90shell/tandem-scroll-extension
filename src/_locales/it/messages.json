@@ -82,5 +82,20 @@
   },
   "locale": {
     "message": "it"
+  },
+  "tabsPrompt": {
+    "message": "Consenti all'estensione di elencare le schede aperte, per scegliere quali sincronizzare."
+  },
+  "tabsAllow": {
+    "message": "Mostra le mie schede"
+  },
+  "tabsLater": {
+    "message": "Non ora"
+  },
+  "showAllTabs": {
+    "message": "Mostra tutte le schede"
+  },
+  "tabsHint": {
+    "message": "Solo questa scheda e quelle dei siti consentiti."
   }
 }

@@ -82,5 +82,20 @@
   },
   "locale": {
     "message": "pl"
+  },
+  "tabsPrompt": {
+    "message": "Pozwól rozszerzeniu wyświetlić otwarte karty, aby wybrać te do synchronizacji."
+  },
+  "tabsAllow": {
+    "message": "Pokaż moje karty"
+  },
+  "tabsLater": {
+    "message": "Nie teraz"
+  },
+  "showAllTabs": {
+    "message": "Pokaż wszystkie karty"
+  },
+  "tabsHint": {
+    "message": "Widać tylko tę kartę i karty dozwolonych witryn."
   }
 }

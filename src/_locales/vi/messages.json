@@ -82,5 +82,20 @@
   },
   "locale": {
     "message": "vi"
+  },
+  "tabsPrompt": {
+    "message": "Cho phép tiện ích liệt kê các thẻ đang mở để bạn chọn thẻ cần đồng bộ hoá."
+  },
+  "tabsAllow": {
+    "message": "Hiện các thẻ"
+  },
+  "tabsLater": {
+    "message": "Để sau"
+  },
+  "showAllTabs": {
+    "message": "Hiện tất cả thẻ đang mở"
+  },
+  "tabsHint": {
+    "message": "Chỉ hiện thẻ này và các thẻ trên trang web được phép."
   }
 }

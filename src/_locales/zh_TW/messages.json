@@ -82,5 +82,20 @@
   },
   "locale": {
     "message": "zh-TW"
+  },
+  "tabsPrompt": {
+    "message": "允許擴充功能列出你開啟的分頁，以便選擇要同步的分頁。"
+  },
+  "tabsAllow": {
+    "message": "顯示我的分頁"
+  },
+  "tabsLater": {
+    "message": "以後再說"
+  },
+  "showAllTabs": {
+    "message": "顯示所有開啟的分頁"
+  },
+  "tabsHint": {
+    "message": "僅顯示此分頁和已允許網站的分頁。"
   }
 }

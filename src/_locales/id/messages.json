@@ -82,5 +82,20 @@
   },
   "locale": {
     "message": "id"
+  },
+  "tabsPrompt": {
+    "message": "Izinkan ekstensi menampilkan tab yang terbuka, agar Anda bisa memilih tab untuk disinkronkan."
+  },
+  "tabsAllow": {
+    "message": "Tampilkan tab saya"
+  },
+  "tabsLater": {
+    "message": "Nanti saja"
+  },
+  "showAllTabs": {
+    "message": "Tampilkan semua tab"
+  },
+  "tabsHint": {
+    "message": "Hanya tab ini dan tab di situs yang diizinkan."
   }
 }

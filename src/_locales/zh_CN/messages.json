@@ -82,5 +82,20 @@
   },
   "locale": {
     "message": "zh-CN"
+  },
+  "tabsPrompt": {
+    "message": "允许扩展列出你打开的标签页，以便选择要同步的标签页。"
+  },
+  "tabsAllow": {
+    "message": "显示我的标签页"
+  },
+  "tabsLater": {
+    "message": "以后再说"
+  },
+  "showAllTabs": {
+    "message": "显示所有打开的标签页"
+  },
+  "tabsHint": {
+    "message": "仅显示此标签页和已允许网站的标签页。"
   }
 }

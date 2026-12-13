@@ -38,6 +38,12 @@ button { width: 100%; padding: 8px; border: none; border-radius: 4px; font-size:
 #btn-stop:hover:not(:disabled) { background: #b91c1c; }
 #btn-split-sync { background: #7c3aed; }
 #btn-split-sync:hover:not(:disabled) { background: #6d28d9; }
+#tabs-card { border: 1px solid var(--border); border-radius: 4px; padding: 8px; margin-bottom: 8px; font-size: 12px; }
+.card-buttons { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+#btn-tabs-allow { background: #2563eb; }
+#btn-tabs-allow:hover { background: #1d4ed8; }
+#btn-tabs-later { background: var(--disabled-bg); color: var(--text); }
+#tabs-hint { color: var(--faint); font-size: 11px; padding: 4px 8px 0; }
 #btn-sync:disabled, #btn-stop:disabled, #btn-split-sync:disabled { background: var(--disabled-bg); color: var(--disabled-text); cursor: default; }
 #active-info { background: var(--active-bg); border: 1px solid var(--active-border); border-radius: 4px; padding: 8px; margin-bottom: 8px; font-size: 12px; }
 #error { color: var(--error); font-size: 12px; margin-bottom: 8px; }
@@ -61,9 +67,18 @@ button { width: 100%; padding: 8px; border: none; border-radius: 4px; font-size:
 </div>
 <div id="setup-section" class="section" hidden>
   <h2 data-i18n="selectHeading"></h2>
+  <div id="tabs-card" hidden>
+    <p data-i18n="tabsPrompt"></p>
+    <div class="card-buttons">
+      <button id="btn-tabs-allow" data-i18n="tabsAllow"></button>
+      <button id="btn-tabs-later" data-i18n="tabsLater"></button>
+    </div>
+  </div>
   <div id="tab-list" class="tab-list"></div>
+  <div id="tabs-hint" data-i18n="tabsHint" hidden></div>
   <button id="btn-sync" data-i18n="syncSelected" disabled></button>
 </div>
+<label class="option"><input type="checkbox" id="show-tabs"><span data-i18n="showAllTabs"></span></label>
 <label class="option"><input type="checkbox" id="allow-all"><span data-i18n="allowAllSites"></span></label>
 <div id="shortcut-row" class="option" hidden>
   <span id="shortcut-text"></span>

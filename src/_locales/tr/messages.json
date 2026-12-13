@@ -82,5 +82,20 @@
   },
   "locale": {
     "message": "tr"
+  },
+  "tabsPrompt": {
+    "message": "Senkronize edilecek sekmeleri seçebilmeniz için uzantının açık sekmeleri listelemesine izin verin."
+  },
+  "tabsAllow": {
+    "message": "Sekmelerimi göster"
+  },
+  "tabsLater": {
+    "message": "Şimdi değil"
+  },
+  "showAllTabs": {
+    "message": "Tüm açık sekmeleri göster"
+  },
+  "tabsHint": {
+    "message": "Yalnızca bu sekme ve izin verilen sitelerdeki sekmeler."
   }
 }

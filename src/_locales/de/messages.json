@@ -82,5 +82,20 @@
   },
   "locale": {
     "message": "de"
+  },
+  "tabsPrompt": {
+    "message": "Erlauben Sie der Erweiterung, Ihre offenen Tabs aufzulisten, damit Sie auswählen können, welche synchronisiert werden."
+  },
+  "tabsAllow": {
+    "message": "Tabs anzeigen"
+  },
+  "tabsLater": {
+    "message": "Nicht jetzt"
+  },
+  "showAllTabs": {
+    "message": "Alle offenen Tabs anzeigen"
+  },
+  "tabsHint": {
+    "message": "Nur dieser Tab und Tabs auf erlaubten Websites werden angezeigt."
   }
 }

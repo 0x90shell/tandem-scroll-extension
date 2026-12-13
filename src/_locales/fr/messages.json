@@ -82,5 +82,20 @@
   },
   "locale": {
     "message": "fr"
+  },
+  "tabsPrompt": {
+    "message": "Autorisez l'extension à lister vos onglets ouverts pour choisir ceux à synchroniser."
+  },
+  "tabsAllow": {
+    "message": "Afficher mes onglets"
+  },
+  "tabsLater": {
+    "message": "Plus tard"
+  },
+  "showAllTabs": {
+    "message": "Afficher tous les onglets"
+  },
+  "tabsHint": {
+    "message": "Seuls cet onglet et ceux des sites autorisés sont listés."
   }
 }

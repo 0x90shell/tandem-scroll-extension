@@ -82,5 +82,20 @@
   },
   "locale": {
     "message": "es"
+  },
+  "tabsPrompt": {
+    "message": "Permite que la extensión muestre tus pestañas abiertas para elegir cuáles sincronizar."
+  },
+  "tabsAllow": {
+    "message": "Mostrar pestañas"
+  },
+  "tabsLater": {
+    "message": "Ahora no"
+  },
+  "showAllTabs": {
+    "message": "Mostrar todas las pestañas"
+  },
+  "tabsHint": {
+    "message": "Solo se muestran esta pestaña y las de sitios permitidos."
   }
 }

@@ -77,10 +77,10 @@ tabs that the user selects, so that scrolling one tab scrolls the others.
 
 | Permission | Justification |
 | --- | --- |
-| `tabs` | The popup lists the user's open tabs by title and address, so that the user can select which tabs to sync. The extension also reads the address of a synced tab to check that it is a web page before it adds the scroll script. Tab data stays in the browser and is not stored or sent. |
+| `tabs` (optional) | Not granted at install. The popup asks for it only when the user clicks "Show my tabs" or ticks "Show all open tabs". It then lists the user's open tabs by title and address, so that the user can select which tabs to sync. Tab data stays in the browser and is not stored or sent. |
 | `scripting` | The extension adds a small content script to each tab that the user syncs. The script reads the scroll position and page height, notes when the user presses a key, clicks or touches the page (not which key), and applies the scroll position from the other synced tabs. It is added only to tabs that the user selects, never to all pages. |
 | `activeTab` | The keyboard shortcut syncs tabs without site access. Each press gives the extension temporary access to the tab where the user presses it. The extension then adds the scroll script to that tab. |
-| `storage` | The extension keeps the IDs of the synced tabs in `chrome.storage.session`, so the sync continues when Chrome stops the idle service worker. The data is in memory only and is deleted when the browser closes. |
+| `storage` | The extension keeps the IDs of the synced tabs in `chrome.storage.session`, so the sync continues when Chrome stops the idle service worker. The data is in memory only and is deleted when the browser closes. It also keeps one setting in `chrome.storage.local`: that the user closed the prompt for listing tabs. That setting holds no tab or site data. |
 | Host permissions (optional `http://*/*`, `https://*/*`) | Optional, not granted at install. When the user syncs tabs, the extension asks for access to the sites of those tabs only, so that it can add the scroll script. The user can also choose "Allow on all sites" in the popup to grant all sites at once. |
 
 **Remote code**
@@ -89,7 +89,8 @@ No, I am not using remote code. All code is in the package.
 
 **Data usage**
 
-Tick **Web history**. The popup reads the titles and addresses of open tabs. The
+Tick **Web history**. If the user allows it, the popup reads the titles and
+addresses of open tabs. The
 Chrome Web Store user data FAQ says that extensions must disclose data they handle
 "even when data is processed or stored locally", and it counts information about
 the websites that a user visits as browsing activity. Tick no other type.
@@ -135,10 +136,12 @@ generated file is `manifest.json`: `build.sh` merges `manifest/base.json` with
 To test:
 
 1. Open two web pages in two tabs.
-2. Click the toolbar button, select both tabs and click "Sync selected tabs".
+2. Click the toolbar button. Click "Show my tabs" and allow it, so that the popup
+   lists both tabs. Select both tabs and click "Sync selected tabs".
 3. Allow site access when Firefox asks.
 4. Scroll one tab. The other tab moves to the same relative position.
 
-The extension has no host permissions at install. It asks for optional access per
-site when the user syncs tabs. The keyboard shortcut has no default key: set one in
-Manage Extension Shortcuts to test it.
+The extension has no host permissions and no `tabs` permission at install. The
+popup asks for `tabs` when the user clicks "Show my tabs". It asks for optional
+access per site when the user syncs tabs. The keyboard shortcut has no default
+key: set one in Manage Extension Shortcuts to test it.
