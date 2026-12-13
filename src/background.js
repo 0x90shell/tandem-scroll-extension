@@ -265,12 +265,30 @@ chrome.tabs.onReplaced.addListener(function (addedTabId, removedTabId) {
   });
 });
 
-// A navigation unloads the content script; inject it again.
+// Resolves true if a live content script answers in the tab's top frame. No
+// timeout: a fallback inject would replace a live copy and drop its pending
+// scroll, which is what this check prevents.
+function isAlive(tabId) {
+  return chrome.tabs.sendMessage(tabId, { type: "ping" }, { frameId: 0 })
+    .then(function (r) { return r === true; }, function () { return false; });
+}
+
+// A navigation to a new document unloads the content script; inject it again.
+// A hash change or pushState keeps the document and fires "complete" too; a new
+// copy there would dispose the old one and drop a scroll it was about to send.
 chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
   if (changeInfo.status !== "complete") return;
   ready.then(async function () {
     if (!inSession(tabId)) return;
-    if (isEligible(tab.url) && await inject(tabId)) return;
+    if (isEligible(tab.url)) {
+      // Same document, or a back-forward cache restore (which clears the
+      // badge): keep the live copy.
+      if (await isAlive(tabId)) {
+        resetBadge(tabId);
+        return;
+      }
+      if (await inject(tabId)) return;
+    }
     await removeFromSession(tabId);
     flashError(tabId);
   });

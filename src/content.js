@@ -119,9 +119,10 @@
     });
   }
 
-  function onMessage(msg) {
+  function onMessage(msg, sender, sendResponse) {
     if (msg.type === "apply-scroll") applyRatio(msg.ratio);
     else if (msg.type === "sync-stop") dispose();
+    else if (msg.type === "ping") sendResponse(true);
   }
 
   const INPUT = ["wheel", "keydown", "pointerdown", "mousedown", "touchstart"];
