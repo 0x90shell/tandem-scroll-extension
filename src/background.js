@@ -288,8 +288,8 @@ chrome.tabs.onReplaced.addListener(function (addedTabId, removedTabId) {
   });
 });
 
-// Resolves true if a content script answers in the tab's top frame. No timeout:
-// giving up early would inject over a live copy, which this check prevents.
+// Resolves true if a content script answers in the tab's top frame. It has no
+// timeout, since giving up early would inject over a live copy.
 function isAlive(tabId) {
   return chrome.tabs.sendMessage(tabId, { type: "ping" }, { frameId: 0 })
     .then(function (r) { return r === true; }, function () { return false; });

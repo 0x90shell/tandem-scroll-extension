@@ -10,7 +10,7 @@ const ERROR_MESSAGES = {
 const PROMPT_KEY = "tabsPromptDismissed";
 
 let splitTabIds = [];
-// Tab id -> url, so the click handler can build site patterns without awaiting.
+// Tab id to url, so the click handler can build site patterns without awaiting.
 const tabUrls = new Map();
 // Without "tabs" or access to all sites, the browser hides the url of tabs on
 // other sites, so the list shows only this tab and tabs on allowed sites.
@@ -121,8 +121,8 @@ async function showSetup(keepIds) {
   // Older browsers have no splitViewId; -1 means the tab is not in a split view.
   const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
   const splitViewId = active && typeof active.splitViewId === "number" ? active.splitViewId : -1;
-  // splitViewId is not hidden. A partner with a hidden url may be a web page,
-  // unless the list is complete, which shows every web page's url.
+  // splitViewId stays visible even when url is hidden. A partner with a hidden
+  // url may be a web page, unless the list is complete and so shows every url.
   splitTabIds = splitViewId === -1 ? [] : allTabs
     .filter(function (tab) { return tab.splitViewId === splitViewId && (tab.url === undefined ? !canListAll : isEligible(tab.url)); })
     .map(function (tab) { return tab.id; });
