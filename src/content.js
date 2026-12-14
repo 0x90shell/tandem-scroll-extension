@@ -9,7 +9,9 @@
   // property is in the isolated world, so the page cannot reach it.
   try {
     if (typeof window.__tabScrollSyncDispose === "function") window.__tabScrollSyncDispose();
-  } catch (e) {}
+  } catch (e) {
+    // Start anyway if the old copy fails to clean up.
+  }
 
   let frame = 0;
   // Only scrolls made by the user or the page are sent, not the ones that come
@@ -179,7 +181,9 @@
     cancelAnimationFrame(frame);
     try {
       chrome.runtime.onMessage.removeListener(onMessage);
-    } catch (e) {}
+    } catch (e) {
+      // Throws in an orphan, whose extension context is gone.
+    }
     if (window.__tabScrollSyncDispose === dispose) delete window.__tabScrollSyncDispose;
   }
 
