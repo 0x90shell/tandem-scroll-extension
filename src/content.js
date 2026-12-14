@@ -1,6 +1,10 @@
 "use strict";
 
 (function () {
+  // Chrome runs this in its PDF viewer page, which does not scroll with the PDF.
+  // The result tells the background that this tab cannot sync.
+  if (document.contentType === "application/pdf") return "pdf";
+
   // Dispose any earlier copy, including an orphan from an extension update. The
   // property is in the isolated world, so the page cannot reach it.
   try {
@@ -190,4 +194,5 @@
   document.addEventListener("visibilitychange", onRelease);
   chrome.runtime.onMessage.addListener(onMessage);
   window.__tabScrollSyncDispose = dispose;
+  return true;
 })();

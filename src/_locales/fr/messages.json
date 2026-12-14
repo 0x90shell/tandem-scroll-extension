@@ -56,6 +56,9 @@
   "errInjectFailed": {
     "message": "L'une de ces pages bloque les extensions. Choisissez d'autres onglets."
   },
+  "errPdf": {
+    "message": "Les onglets PDF ne peuvent pas être synchronisés. Choisissez d'autres onglets."
+  },
   "errGeneric": {
     "message": "Impossible de démarrer la synchronisation. Veuillez réessayer."
   },

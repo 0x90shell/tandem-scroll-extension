@@ -56,6 +56,9 @@
   "errInjectFailed": {
     "message": "Một trong các trang này chặn tiện ích. Hãy chọn thẻ khác."
   },
+  "errPdf": {
+    "message": "Không thể đồng bộ hoá thẻ PDF. Hãy chọn thẻ khác."
+  },
   "errGeneric": {
     "message": "Không thể bắt đầu đồng bộ hoá. Hãy thử lại."
   },

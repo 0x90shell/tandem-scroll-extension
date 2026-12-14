@@ -105,6 +105,8 @@ Brazilian Portuguese text. Any other language gets English.
   part, such as many web apps and document viewers, do not sync.
 - Tabs sync by relative position, not by pixels. On pages of different length,
   the same percentage of each page shows.
+- PDF tabs cannot sync. Sync stops with an error if you pick one, and a synced
+  tab that opens a PDF leaves the sync.
 - Only vertical scrolling syncs. Horizontal scrolling and scrolling inside frames
   do not.
 - Only `http` and `https` pages can sync. Browser pages and local files are not

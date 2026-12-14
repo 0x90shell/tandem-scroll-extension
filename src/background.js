@@ -78,9 +78,14 @@ function removeFromSession(tabId) {
   return saveSession();
 }
 
-// Picks the error message after injection fails: site access missing, or the page
-// blocks extensions.
+// Tabs whose last inject found a PDF. An entry stays until the tab's next inject
+// or its close.
+const pdfTabs = new Set();
+
+// Picks the error message after injection fails: a PDF, site access missing, or
+// the page blocks extensions.
 function failureReason(tabs) {
+  if (tabs.some(function (tab) { return pdfTabs.has(tab.id); })) return Promise.resolve("pdf");
   const origins = tabs.map(function (tab) { return sitePattern(tab.url); });
   return chrome.permissions.contains({ origins: origins })
     .then(function (granted) { return granted ? "inject-failed" : "no-site-access"; })
@@ -110,11 +115,16 @@ function inject(tabId) {
 }
 
 // Resolves true if content.js is running in a tab that is still in the session;
-// false if injection failed or the tab left the session meanwhile. A new copy
-// replaces the old one, which loses any scroll the old one was about to send.
+// false if injection failed, the page is a PDF or the tab left the session
+// meanwhile. A new copy replaces the old one, which loses any scroll the old one
+// was about to send.
 function injectNow(tabId) {
+  pdfTabs.delete(tabId);
   return chrome.scripting.executeScript({ target: { tabId: tabId }, files: ["content.js"] })
-    .then(function () {
+    .then(function (results) {
+      const result = results && results[0] && results[0].result;
+      if (result === "pdf") pdfTabs.add(tabId);
+      if (result !== true) return false;
       // The session may have changed while the script was loading.
       if (!inSession(tabId)) {
         chrome.tabs.sendMessage(tabId, { type: "sync-stop" }).catch(noop);
@@ -271,6 +281,7 @@ chrome.commands.onCommand.addListener(function (command, tab) {
 });
 
 chrome.tabs.onRemoved.addListener(function (tabId) {
+  pdfTabs.delete(tabId);
   if (pendingQuickSync === tabId) setPendingQuickSync(null);
   ready.then(function () { return removeFromSession(tabId); });
 });

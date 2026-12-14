@@ -71,6 +71,10 @@
     "message": "One of these pages blocks extensions. Pick other tabs.",
     "description": "Error when the browser refuses to run the extension on a page, for example a browser store page."
   },
+  "errPdf": {
+    "message": "PDF tabs cannot be synced. Pick other tabs.",
+    "description": "Error when a selected tab shows a PDF, which the extension cannot scroll."
+  },
   "errGeneric": {
     "message": "Sync could not start. Try again.",
     "description": "Fallback error."

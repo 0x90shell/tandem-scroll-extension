@@ -56,6 +56,9 @@
   "errInjectFailed": {
     "message": "其中一个页面阻止了扩展程序。请选择其他标签页。"
   },
+  "errPdf": {
+    "message": "PDF 标签页无法同步。请选择其他标签页。"
+  },
   "errGeneric": {
     "message": "无法开始同步。请重试。"
   },

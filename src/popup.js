@@ -4,7 +4,8 @@ const ERROR_MESSAGES = {
   "not-eligible": "errNotEligible",
   "no-site-access": "errNoSiteAccess",
   "inject-failed": "errInjectFailed",
-  "access-denied": "errAccessDenied"
+  "access-denied": "errAccessDenied",
+  "pdf": "errPdf"
 };
 
 const PROMPT_KEY = "tabsPromptDismissed";

@@ -56,6 +56,9 @@
   "errInjectFailed": {
     "message": "其中一個頁面封鎖了擴充功能。請選取其他分頁。"
   },
+  "errPdf": {
+    "message": "PDF 分頁無法同步。請選擇其他分頁。"
+  },
   "errGeneric": {
     "message": "無法開始同步。請再試一次。"
   },

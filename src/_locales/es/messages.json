@@ -56,6 +56,9 @@
   "errInjectFailed": {
     "message": "Una de estas páginas bloquea las extensiones. Elige otras pestañas."
   },
+  "errPdf": {
+    "message": "Las pestañas con PDF no se pueden sincronizar. Elige otras pestañas."
+  },
   "errGeneric": {
     "message": "No se pudo iniciar la sincronización. Inténtalo de nuevo."
   },

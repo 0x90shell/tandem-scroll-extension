@@ -56,6 +56,9 @@
   "errInjectFailed": {
     "message": "Salah satu halaman ini memblokir ekstensi. Pilih tab lain."
   },
+  "errPdf": {
+    "message": "Tab PDF tidak dapat disinkronkan. Pilih tab lain."
+  },
   "errGeneric": {
     "message": "Sinkronisasi tidak dapat dimulai. Coba lagi."
   },

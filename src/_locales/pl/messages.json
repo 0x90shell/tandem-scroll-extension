@@ -56,6 +56,9 @@
   "errInjectFailed": {
     "message": "Jedna z tych stron blokuje rozszerzenia. Wybierz inne karty."
   },
+  "errPdf": {
+    "message": "Kart z plikami PDF nie można synchronizować. Wybierz inne karty."
+  },
   "errGeneric": {
     "message": "Nie udało się rozpocząć synchronizacji. Spróbuj ponownie."
   },

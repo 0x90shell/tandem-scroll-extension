@@ -38,7 +38,7 @@ Privacy:
 Limits:
 
 - Pages where only an inner part of the page moves, such as many web apps, are not supported.
-- Only web pages (http and https) work.
+- Only web pages (http and https) work. PDF tabs are not supported.
 
 ## Chrome Web Store
 

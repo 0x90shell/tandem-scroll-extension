@@ -56,6 +56,9 @@
   "errInjectFailed": {
     "message": "Uma destas páginas bloqueia extensões. Escolha outras guias."
   },
+  "errPdf": {
+    "message": "Guias com PDF não podem ser sincronizadas. Escolha outras guias."
+  },
   "errGeneric": {
     "message": "Não foi possível iniciar a sincronização. Tente novamente."
   },

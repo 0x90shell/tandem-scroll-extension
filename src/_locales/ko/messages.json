@@ -56,6 +56,9 @@
   "errInjectFailed": {
     "message": "이 페이지 중 하나가 확장 프로그램을 차단합니다. 다른 탭을 선택하세요."
   },
+  "errPdf": {
+    "message": "PDF 탭은 동기화할 수 없습니다. 다른 탭을 선택하세요."
+  },
   "errGeneric": {
     "message": "동기화를 시작할 수 없습니다. 다시 시도하세요."
   },

@@ -56,6 +56,9 @@
   "errInjectFailed": {
     "message": "Una di queste pagine blocca le estensioni. Scegli altre schede."
   },
+  "errPdf": {
+    "message": "Le schede PDF non possono essere sincronizzate. Scegli altre schede."
+  },
   "errGeneric": {
     "message": "Impossibile avviare la sincronizzazione. Riprova."
   },
