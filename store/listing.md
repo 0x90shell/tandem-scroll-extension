@@ -2,6 +2,8 @@
 
 Text to paste into the Chrome Web Store and addons.mozilla.org (AMO) dashboards. Keep this file in step with `src/_locales/en/messages.json` and `PRIVACY.md`.
 
+When a store listing goes live, add its link to the Install section of `README.md`.
+
 Paste text (Summary, Description, Single purpose, justifications, Notes to reviewer) is one line per paragraph or bullet on purpose, because the store forms keep line breaks.
 
 Internal note, do not paste: the Chrome spam rule flags a keyword used 5 or more times. Over the name, summary and description together, the counts are "sync" 3, "scroll" 4, "split view" 3, "side by side" 2 and "compare" 2. Keep each under 5 when you edit. "Tab" is the subject of the extension and is not counted.

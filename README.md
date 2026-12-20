@@ -10,6 +10,10 @@ in those tabs. To list all your open tabs in the popup, it asks once for
 permission to read them. Until you allow that, the popup lists only the current
 tab and tabs on sites you already allowed.
 
+## Install
+
+- Firefox: [Tandem Scroll on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/tandem-scroll/)
+
 ## Requirements
 
 - Chrome 102 or later.
