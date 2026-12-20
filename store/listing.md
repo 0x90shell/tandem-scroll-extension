@@ -108,6 +108,8 @@ The public URL of `PRIVACY.md` in the repository.
 | Support site | The repository issues URL. |
 | Privacy policy | Paste `PRIVACY.md`. AMO needs one only when data leaves the device, but it does no harm. |
 | Screenshots | `store/screenshots/firefox-1-select-tabs.png`, `firefox-2-synced.png`, `firefox-3-first-run.png` (1280x800). |
+| Screenshot captions | 1: Select two or more tabs in the popup and click Sync selected tabs. 2: Two tabs synced: the badge shows ON, and scrolling one tab moves the other. 3: First run: allow the popup to list your open tabs, or click Not now to see only the current tab. |
+| Icon | `src/icons/icon128.png`, uploaded under Images. |
 | Compatibility | Firefox (desktop) only. Leave Android unticked. |
 
 ### Notes to reviewer
