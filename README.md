@@ -10,9 +10,10 @@ in those tabs. To list all your open tabs in the popup, it asks once for
 permission to read them. Until you allow that, the popup lists only the current
 tab and tabs on sites you already allowed.
 
-![An English and a Spanish page in a Chrome split view, synced at the same step. The Tandem Scroll popup shows "Syncing 2 tabs".](docs/split-view-chrome.png)
-
-![The same two pages in a Firefox split view, synced at the same step.](docs/split-view-firefox.png)
+| | Chrome | Firefox |
+| --- | --- | --- |
+| Split view | ![An English and a Spanish page in a Chrome split view, synced at the same step. The popup shows "Syncing 2 tabs".](docs/split-view-chrome.png) | ![The same two pages in a Firefox split view, synced at the same step.](docs/split-view-firefox.png) |
+| Two windows | ![Two Chrome windows side by side. The popup lists one tab under Window 1 and one under Window 2, both selected.](docs/two-windows-chrome.png) | ![Two Firefox windows side by side. The popup lists one tab under Window 1 and one under Window 2, both selected.](docs/two-windows-firefox.png) |
 
 ## Install
 
