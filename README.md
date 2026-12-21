@@ -17,6 +17,7 @@ tab and tabs on sites you already allowed.
 
 ## Install
 
+- Chrome: [Tandem Scroll in the Chrome Web Store](https://chromewebstore.google.com/detail/fnalcigllbndcnmpcadgmkfpafiblajc)
 - Firefox: [Tandem Scroll on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/tandem-scroll/)
 
 ## Requirements
